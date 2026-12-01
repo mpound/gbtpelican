@@ -2,6 +2,8 @@
 from dysh.fits import GBTFITSLoad, GBTOffline
 from dysh.spectra.scan import ScanBlock
 #from dysh.line import SpectralLineSearch
+from gbtpipe import Weather
+from gbtpipe.Pipelogging import Logging
 import matplotlib.pyplot as plt
 import numpy as np
 import astropy.units as u
