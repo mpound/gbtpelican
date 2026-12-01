@@ -9,12 +9,15 @@ authors = [
   { name = "Peter Teuben", email = "teuben@umd.edu" },
 ]
 dependencies = [
+  "numpy==2.4.3",
+  "pandas==3.0.1",
+  "astropy==7.2.0",
   "dysh",           # from GitHub main, see [tool.uv.sources]
   "radio-beam",     # maskmoment
   "spectral-cube",  # maskmoment
   "gbtpipe",        # weather code
   "blessings",      # gbtpipe import-time dep it doesn't declare
-  "fitsio",         # gbtpipe import-time dep it doesn't declare
+  "fitsio==1.3.0",         # gbtpipe import-time dep it doesn't declare
 ]
 
 [project.optional-dependencies]
@@ -33,4 +36,4 @@ package = false   # scripts only; uv sync builds the environment, never installs
 
 [tool.uv.sources]
 dysh = { git = "https://github.com/GreenBankObservatory/dysh", branch = "main" }
-gbtpipe = { git = "https://github.com/GBTSpectroscopy/gbtpipe" }
+gbtpipe = { git = "https://github.com/mpound/gbtpipe", branch = "dysh-updates" }  # Weather cache fix; upstream: GBTSpectroscopy/gbtpipe
