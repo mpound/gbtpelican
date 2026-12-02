@@ -4,6 +4,7 @@ from dysh.fits.gbtfitsload import GBTFITSLoad, GBTOffline
 from dysh.util import uniq
 from gbtpipe import Weather,PipeLogging
 from astropy.time import Time
+import astropy.units as u
 import argparse
 import os
 import sys
@@ -16,6 +17,7 @@ def calc_tsys(sdf,s,w,pl,verbose=False):
     sdf.clear_selection()
     tau = []
     tatm = []
+    tcold = (54 - 0.6 * u.GHz**-1 * (restfreq*u.Hz - 77 * u.GHz)).value
     for mjd in tmjd:
          tatm.append(w.retrieve_zenith_opacity(integration_mjd_timestamp=mjd,freq_hz=restfreq,log=pl,request='Tatm'))
          tau.append(w.retrieve_zenith_opacity(integration_mjd_timestamp=mjd,log=pl,request='Opacity',freq_hz=restfreq))
