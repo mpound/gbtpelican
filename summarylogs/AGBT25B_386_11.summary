@@ -1,0 +1,24 @@
+  Scan           Source      Vel    Proc Seq    RestF nIF nInt nFd     Az    El
+-------------------------------------------------------------------------------
+    27             VANE      0.0   Track   1  115.271   1    7  16  299.8  41.3
+    28              SKY      0.0   Track   1  115.271   1    7  16  299.8  41.3
+    29    PelicanCenter      0.0   Track   1  115.271   1   38  16  299.8  41.1
+    30    PelicanCenter      0.0 RALongM  12  115.271   1  223  16  299.8  41.0
+    31    PelicanCenter      0.0 RALongM  13  115.271   1  223  16  300.3  39.8
+    32    PelicanCenter      0.0 RALongM  14  115.271   1  223  16  300.7  38.9
+    33    PelicanCenter      0.0 RALongM  15  115.271   1  223  16  301.2  37.7
+    34    PelicanCenter      0.0 RALongM  16  115.271   1  223  16  301.7  36.8
+    35    PelicanCenter      0.0 RALongM  17  115.271   1  223  16  302.2  35.7
+    36    PelicanCenter      0.0 RALongM  18  115.271   1  223  16  302.7  34.7
+    37    PelicanCenter      0.0 RALongM  19  115.271   1  223  16  303.2  33.6
+    38             VANE      0.0   Track   1  115.271   1    7  16  303.8  32.7
+    39              SKY      0.0   Track   1  115.271   1    7  16  303.8  32.7
+    45             VANE      0.0   Track   1  115.271   1    7  16  305.3  30.0
+    46              SKY      0.0   Track   1  115.271   1    7  16  305.3  30.0
+    47    PelicanCenter      0.0   Track   1  115.271   1   38  16  305.3  29.8
+    48    PelicanCenter      0.0 RALongM  20  115.271   1  223  16  305.4  29.7
+    49    PelicanCenter      0.0 RALongM  21  115.271   1  223  16  306.0  28.6
+    50    PelicanCenter      0.0 RALongM  22  115.271   1  223  16  306.5  27.7
+    51    PelicanCenter      0.0 RALongM  23  115.271   1  223  16  307.2  26.6
+    53             VANE      0.0   Track   1  115.271   1    7  16  307.8  25.8
+    54              SKY      0.0   Track   1  115.271   1    7  16  307.8  25.8
