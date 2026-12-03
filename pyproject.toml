@@ -36,5 +36,5 @@ package = false   # scripts only; uv sync builds the environment, never installs
 
 [tool.uv.sources]
 dysh = { git = "https://github.com/GreenBankObservatory/dysh", branch = "main" }
-#gbtpipe = { git = "https://github.com/mpound/gbtpipe", branch = "dysh-updates" }  # fixes as create the dysh OTF-FS script
-gbtpipe = { git = "https://github.com/GBTSpectroscopy/gbtpipe", branch = "master" }  # fixes as create the dysh OTF-FS script
+gbtpipe = { git = "https://github.com/mpound/gbtpipe", branch = "dysh-updates" }  # fixes as create the dysh OTF-FS script
+#gbtpipe = { git = "https://github.com/GBTSpectroscopy/gbtpipe", branch = "master" }  # fixes as create the dysh OTF-FS script
