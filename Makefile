@@ -185,6 +185,16 @@ rsync:
 	@echo rawdata SEQ=$(SEQ)
 	-rsync -ahv --bwlimit=8000 $(SDIR)/$(PID)_$(SEQ) $(REM)/GBTRawdata
 
+#  rsync from lma to a local disk (i.e., your laptop).
+#  Must have $(GBTWEATHER) defined or provide in make invocation
+UREM = $(USER)@lma.astro.umd.edu:/n/lma1/teuben
+rsynclma:
+	@echo rsync from $(UREM) to local disk
+	@echo weather
+	-rsync -ahv $(UREM)/GBTWeather/ $(GBTWEATHER)
+	@echo rawdata SEQ=$(SEQ)
+	-rsync -ahv $(UREM)/GBTRawdata/$(PID)_$(SEQ) $(SDFITS_DATA)
+
 #  this lengthy IDL based procedure computes the mean/rms/min/max for tsys for a given SEQ
 ## tsys:	 make tsys and summary files for SEQ=$SEQ (extra tsys.py options via TSYSARGS, e.g. TSYSARGS="--no-beams --vc3")
 tsys:
