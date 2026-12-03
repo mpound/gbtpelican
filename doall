@@ -20,8 +20,8 @@ INPUT=input.tab
 GRIDDER=./gbtgridder/src/gbtgridder
 
 # Sessions to reduce for each line.
-declare -A SESSIONS=( ["HCO+"]="01 03 04" ["HCN"]="01 03 04" ["CS"]="05" )
-ALLLINES=("HCO+" "HCN" "CS")
+declare -A SESSIONS=( ["HCO+"]="01 03 04" ["HCN"]="01 03 04" ["CS"]="05 07 08 09" ["CO"]="10 11")
+ALLLINES=("HCO+" "HCN" "CS" "CO")
 LINES=("${ALLLINES[@]}")
 
 grid=0
