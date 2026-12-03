@@ -1,0 +1,2343 @@
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 1, project:AGBT25B_386_11 
+ 323923 1266 Marc Pound 17 Catherine T. 2026-12-03 00:35:43 obs_completed 
+#######################################################
+# Argus Startup
+# Reun this script at the begining of an observatorio
+# Run it again if ARGUS loses network connection RCVRARRAY FATAL on status page
+#  to reset CIF and LNA Power.  Otherwise the Tsys will be junk.
+# Check Tsys with vanecal3.pro.
+# Note: on recenver page LNA and CIF cells can still say  OFF for 1/2 hr after they
+# are truned on because the CLEO application does not update frequenly.
+# GOod TSYS = they are on.
+ResetConfig()
+
+# Startup the insrument by calling the 'presets' command
+# This will turn on LNA/CIF if necessary
+
+SetValues("RcvrArray75_115",{"presets":"on"})
+
+print "CIF Power:", GetValue("RcvrArray75_115","cif_power")
+print "LNA Power:", GetValue("RcvrArray75_115","lna_power")
+
+
+#######################################################
+ LOG SESSION NUMBER 1 
+[00:35:43] ******** Begin Scheduling Block
+[00:35:43] ******** observer = Marc Pound, SB name = 01_argus_startup, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:35:43] *** Notice:Resetting the configuration. You must run another configuration before running a scan
+[00:35:44] CIF Power: on
+[00:35:53] LNA Power: on
+runSuccessful: True
+[00:35:53] ******** End Scheduling Block
+[00:35:53] ******** observer = Marc Pound, SB name = 01_argus_startup, project ID = AGBT25B_386
+
+how much log? 476 id: 323923self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 689 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 2, project:AGBT25B_386_11 
+ 323924 1266 Marc Pound 17 Catherine T. 2026-12-03 00:35:58 obs_completed 
+#######################################################
+#############################################
+##             Script Information            #
+#############################################
+## Prepared By:    Anika Schmiedeke/Marc Pound
+## Email:               ajschmiedeke@nrao.edu, mpound@umd.edu
+## Project Code:    AGBT25B-386
+## Project Description: Morphology and characteristics of the HH555 pillar
+##
+## Receiver:           Argus
+## Backend:           VEGAS, mode 3
+##
+######################################################
+# Begin Observing Script                            #
+#####################################################
+
+#oofSrc = '1256-0547'  # 23 Jy at 38 GHz on 9/22/2026, 16 Jy at 92GHz 
+oofSrc='2253+1608'
+primaryCalibrator='2253+1608'  # 8y at 92 GHz on 10/05/2026 at ALMA
+secondaryCalibrator='2107+4214'  # Xband catalot
+#secondaryCalibrator = '2038+5119'   # backup. no ALMA
+# 2015+3710  2 Jy 92 GHz at ALMA 08/2026
+# 1642+3948 4.5Jy 92 GHz at ALMA 09/2026
+# 2025+3343 0.5 Jy 92 GHz  at Alma 10/5/2026
+scienceTarget = 'PelicanCenter' 
+
+setup = '1'        # 1 - CO
+                          # 2 - CS
+                          # 3 - HCO+, HCN
+
+
+Freqs = {'1':  115271.203, '2':  97981., '3': 88909.5}  
+
+Comment("autoOOF source        = %s" % oofSrc)
+Comment("primary Calibrator     = %s" % primaryCalibrator)
+Comment("secondary Calibrator = %s" % secondaryCalibrator)
+
+
+#--------------------------------------------------------------------------
+#               Nothing below here should need to be changed
+#--------------------------------------------------------------------------   
+
+# location of project files
+projectDir = '/home/astro-util/projects/25B386'
+
+# Load relevant catalogs
+Catalog('bright_4mm_point')
+Catalog('kband_pointing')
+c = Catalog(projectDir+"/25b-386.cat") 
+
+Comment("Observing source: %s at %s" % (scienceTarget, c[scienceTarget]['location']))
+
+#######################################################
+ LOG SESSION NUMBER 2 
+[00:35:58] ******** Begin Scheduling Block
+[00:35:58] ******** observer = Marc Pound, SB name = 02_project_setup, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:35:58] autoOOF source        = 2253+1608
+[00:35:58] primary Calibrator     = 2253+1608
+[00:35:58] secondary Calibrator = 2107+4214
+[00:35:58] Observing source: PelicanCenter at J2000 @ (20:51:08.07, 44:26:35.30)
+runSuccessful: True
+[00:35:58] ******** End Scheduling Block
+[00:35:58] ******** observer = Marc Pound, SB name = 02_project_setup, project ID = AGBT25B_386
+
+how much log? 534 id: 323924self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 747 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 3, project:AGBT25B_386_11 
+ 323925 1266 Marc Pound 17 Catherine T. 2026-12-03 00:36:05 obs_aborted 
+#######################################################
+AutoOOF(oofSrc)#,beamName='14') # didn't work
+#######################################################
+ LOG SESSION NUMBER 3 
+[00:36:05] ******** Begin Scheduling Block
+[00:36:05] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:36:05] Configuring telescope.
+[00:36:06]     Setting State: Activating
+[00:36:26]     Setting State: Ready
+[00:36:27]     Setting State: Activating
+[00:36:28]     Setting State: Ready
+[00:36:28] Default values are
+[00:36:28] if3freq  =  [0]
+[00:36:28] noisecal  =  lo-ext
+[00:36:28] Configuring for backend DCR...
+[00:36:28] The bad devices are: 
+[00:36:28] ConverterFilter14
+[00:36:28] ConverterFilter2
+[00:36:28] ConverterFilter16
+[00:36:28] ConverterFilter10
+[00:36:28] ConverterFilter12
+[00:36:28] Warning: The doppler tracking frequency was not one of the specified rest frequencies. The telescope is being configured as specified but if this was not intentional, please fix and re-submit
+[00:36:28] Waiting for  ScanCoordinator to finish activating
+[00:36:28] . . . . . . . . . . . . . . . . . . . .
+[00:36:28] Checking telescope
+[00:36:28] Configuration Complete
+[00:36:29] source : 2253+1608
+[00:36:29] Slewing to source.
+[00:36:29] In state Ready, waiting for state Activating
+[00:36:29]     Setting State: Activating
+[00:36:29] Detected state Activating
+[00:36:29] In state Activating, waiting for state Ready
+[00:38:17]     Setting State: Ready
+[00:38:17] Detected state Ready
+[00:38:17] Balancing IF system.
+[00:38:17] Balancing IFRack
+[00:38:18]     Setting State: Activating
+[00:38:18]     Setting State: Ready
+[00:38:19] the sampler values are:
+[00:38:19] RF_power 1 : 0.004882812
+[00:38:19] RF_power 2 : 1.567383
+[00:38:19] RF_power 3 : 1.391602
+[00:38:19] RF_power 4 : 0.01464844
+[00:38:19] RF_power 5 : -0.05371094
+[00:38:19] RF_power 6 : 0.0390625
+[00:38:19] RF_power 7 : 0.04394531
+[00:38:19] RF_power 8 : 0.05859375
+[00:38:19] IFRack  balance result:  1
+[00:38:20] VaneCal Track: Subscan 1 of 2
+[00:38:20] In state Ready, waiting for state Running
+[00:38:21]     Setting State: Activating
+[00:38:38]     Setting State: Committed
+[00:38:41]     Setting State: Running
+[00:38:41] Detected state Running
+[00:38:41] *** Notice: This subscan will be numbered as scan #1 in your data reduction package.
+[00:38:41] In state Running, waiting for state Ready
+[00:38:50]     Setting State: Stopping
+[00:38:52]     Setting State: Ready
+[00:38:52] Detected state Ready
+[00:38:52] Ygor Telescope: WaitForStopping
+[00:38:52] VaneCal Track: Subscan 2 of 2
+[00:38:52] In state Ready, waiting for state Running
+[00:38:53]     Setting State: Activating
+[00:39:04]     Setting State: Committed
+[00:39:06]     Setting State: Running
+[00:39:06] Detected state Running
+[00:39:06] *** Notice: This subscan will be numbered as scan #2 in your data reduction package.
+[00:39:06] In state Running, waiting for state Ready
+[00:39:16]     Setting State: Stopping
+[00:39:18]     Setting State: Ready
+[00:39:18] Detected state Ready
+[00:39:18] Ygor Telescope: WaitForStopping
+[00:39:18]  Running AutoOOF 
+[00:39:18] Starting OOF map number, 1 at focus: 0.0
+[00:39:18] Beginning execution of scan trajectory in file /home/gbt/etc/config//w-oof-argus-v2.fits
+[00:39:18] Scan duration is  280  
+ Moving to source
+[00:39:18] J2000 @ (22:53:57.75, 16:08:53.56)   Starting trajectory
+[00:39:27] In state Ready, waiting for state Running
+[00:39:28]     Setting State: Activating
+[00:39:35]     Setting State: Committed
+[00:39:37]     Setting State: Running
+[00:39:37] Detected state Running
+[00:39:37] *** Notice: This subscan will be numbered as scan #3 in your data reduction package.
+[00:39:37] In state Running, waiting for state Ready
+[00:42:41]     Setting State: Aborting
+[00:42:41] ygor.Telescope: RuntimeError msg: Abort detected!
+[00:42:41] ygor.Telescope: WaitForRunning: Asking abort confirmation.
+[00:42:41] 
+[00:42:41] User queried: "Abort detected! Terminate block?" waiting for reply...
+[00:42:42]     Setting State: Ready
+[00:42:44] User replied: "Yes".
+[00:42:45] Exiting scheduling block.
+runSuccessful: False
+[00:42:45] ******** End Scheduling Block
+[00:42:45] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386
+
+how much log? 4104 id: 323925self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 4318 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 4, project:AGBT25B_386_11 
+ 323926 1266 Marc Pound 17 Catherine T. 2026-12-03 00:45:33 obs_aborted 
+#######################################################
+AutoOOF(oofSrc)#,beamName='14') # didn't work
+#######################################################
+ LOG SESSION NUMBER 4 
+[00:45:33] ******** Begin Scheduling Block
+[00:45:33] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:45:33] Configuring telescope.
+[00:45:34]     Setting State: Activating
+[00:45:34]     Setting State: Aborting
+[00:45:35]     Setting State: Ready
+[00:45:35]     Setting State: Activating
+[00:45:35]     Setting State: Aborting
+[00:45:35]     Setting State: Ready
+[00:45:35]     Setting State: Activating
+[00:45:35]     Setting State: Aborting
+[00:45:35]     Setting State: Ready
+[00:45:36] Default values are
+[00:45:36] if3freq  =  [0, 0, 0, 0]
+[00:45:36] noisecal  =  lo-ext
+[00:45:36] xfer  =  thru
+[00:45:36] Configuring for backend CCB...
+[00:45:36] The bad devices are: 
+[00:45:36] ConverterFilter14
+[00:45:36] ConverterFilter2
+[00:45:36] ConverterFilter16
+[00:45:36] ConverterFilter10
+[00:45:36] ConverterFilter12
+
+[00:45:36] Checking telescope
+[00:45:36] Warning: Configuration complete but inconsistencies were found between the M&C system and the configuration tool. Verify the configuration 
+[00:45:36] ('(manager,   ', 'parameter,  ', 'expected value, ', 'actual value )')
+[00:45:36] ('LO1', 'autoSetLOPowerLevel', '1', '0')
+[00:45:36] ('LO1', 'S4', '4', '2')
+[00:45:36] source : 2253+1608
+[00:45:36] Slewing to source.
+[00:45:37] In state Ready, waiting for state Activating
+[00:45:37]     Setting State: Activating
+[00:45:37] Detected state Activating
+[00:45:37] In state Activating, waiting for state Ready
+[00:45:37]     Setting State: Aborting
+[00:45:37] ygor.Telescope: WaitForReady: Asking abort confirmation.
+[00:45:37] 
+[00:45:37] User queried: "Abort detected! Terminate block?" waiting for reply...
+[00:45:45] User replied: "Yes".
+[00:45:45] Exiting scheduling block.
+[00:45:45]     Setting State: Ready
+runSuccessful: False
+[00:45:45] ******** End Scheduling Block
+[00:45:45] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386
+
+how much log? 1937 id: 323926self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 2175 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 5, project:AGBT25B_386_11 
+ 323927 1266 Marc Pound 17 Catherine T. 2026-12-03 00:45:57 obs_aborted 
+#######################################################
+AutoOOF(oofSrc)#,beamName='14') # didn't work
+#######################################################
+ LOG SESSION NUMBER 5 
+[00:45:57] ******** Begin Scheduling Block
+[00:45:57] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:45:57] Configuring telescope.
+[00:45:57]     Setting State: Activating
+[00:45:57]     Setting State: Aborting
+[00:45:59]     Setting State: Ready
+[00:46:01]     Setting State: Activating
+[00:46:01]     Setting State: Aborting
+[00:46:01]     Setting State: Ready
+[00:46:01]     Setting State: Activating
+[00:46:01]     Setting State: Aborting
+[00:46:01]     Setting State: Ready
+[00:46:02] Default values are
+[00:46:02] if3freq  =  [0, 0, 0, 0]
+[00:46:02] noisecal  =  lo-ext
+[00:46:02] xfer  =  thru
+[00:46:02] Configuring for backend CCB...
+[00:46:02] The bad devices are: 
+[00:46:02] ConverterFilter14
+[00:46:02] ConverterFilter2
+[00:46:02] ConverterFilter16
+[00:46:02] ConverterFilter10
+[00:46:02] ConverterFilter12
+[00:46:02] Waiting for  Rcvr26_40 to finish activating
+[00:46:02] . .
+[00:46:02] Checking telescope
+[00:46:02] Warning: Configuration complete but inconsistencies were found between the M&C system and the configuration tool. Verify the configuration 
+[00:46:02] ('(manager,   ', 'parameter,  ', 'expected value, ', 'actual value )')
+[00:46:02] ('LO1', 'autoSetLOPowerLevel', '1', '0')
+[00:46:02] ('LO1', 'S4', '4', '2')
+[00:46:02] source : 2253+1608
+[00:46:02] Slewing to source.
+[00:46:03] In state Ready, waiting for state Activating
+[00:46:03]     Setting State: Activating
+[00:46:03] Detected state Activating
+[00:46:03] In state Activating, waiting for state Ready
+[00:46:03]     Setting State: Aborting
+[00:46:03] ygor.Telescope: WaitForReady: Asking abort confirmation.
+[00:46:03] 
+[00:46:03] User queried: "Abort detected! Terminate block?" waiting for reply...
+[00:46:08]     Setting State: Ready
+[00:46:17] User replied: "Yes".
+[00:46:17] Exiting scheduling block.
+runSuccessful: False
+[00:46:17] ******** End Scheduling Block
+[00:46:17] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386
+
+how much log? 2006 id: 323927self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 2244 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 6, project:AGBT25B_386_11 
+ 323928 1266 Marc Pound 17 Catherine T. 2026-12-03 00:46:40 obs_completed 
+#######################################################
+AutoOOF(oofSrc)#,beamName='14') # didn't work
+#######################################################
+ LOG SESSION NUMBER 6 
+[00:46:40] ******** Begin Scheduling Block
+[00:46:40] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[00:46:41] Configuring telescope.
+[00:46:41]     Setting State: Activating
+[00:46:42]     Setting State: Ready
+[00:46:44]     Setting State: Activating
+[00:46:45]     Setting State: Ready
+[00:46:45] Default values are
+[00:46:45] if3freq  =  [0, 0, 0, 0]
+[00:46:45] noisecal  =  lo-ext
+[00:46:45] xfer  =  thru
+[00:46:45] Configuring for backend CCB...
+[00:46:45] The bad devices are: 
+[00:46:45] ConverterFilter14
+[00:46:45] ConverterFilter2
+[00:46:45] ConverterFilter16
+[00:46:45] ConverterFilter10
+[00:46:45] ConverterFilter12
+[00:46:45] Waiting for  ActiveSurface to finish activating
+[00:46:45] . .
+[00:46:45] Checking telescope
+[00:46:45] Warning: Configuration complete but inconsistencies were found between the M&C system and the configuration tool. Verify the configuration 
+[00:46:45] ('(manager,   ', 'parameter,  ', 'expected value, ', 'actual value )')
+[00:46:45] ('LO1', 'autoSetLOPowerLevel', '1', '0')
+[00:46:45] ('LO1', 'S4', '4', '2')
+[00:46:46] source : 2253+1608
+[00:46:46] Slewing to source.
+[00:46:46] In state Ready, waiting for state Activating
+[00:46:46]     Setting State: Activating
+[00:46:46] Detected state Activating
+[00:46:46] In state Activating, waiting for state Ready
+[00:46:48]     Setting State: Ready
+[00:46:48] Detected state Ready
+[00:46:48] Balancing IF system.
+[00:46:49] Balancing IFRack
+[00:46:49]     Setting State: Activating
+[00:46:49]     Setting State: Ready
+[00:46:51] the sampler values are:
+[00:46:51] RF_power 1 : 0.004882812
+[00:46:51] RF_power 2 : 0.02441406
+[00:46:51] RF_power 3 : 0.03417969
+[00:46:51] RF_power 4 : 0.01464844
+[00:46:51] RF_power 5 : -0.0390625
+[00:46:51] RF_power 6 : 0.03417969
+[00:46:51] RF_power 7 : 0.05859375
+[00:46:51] RF_power 8 : 0.05859375
+[00:46:51] IFRack  balance result:  1
+[00:46:51]  Running AutoOOF 
+[00:46:52] Starting OOF map number, 1 at focus: 0.0
+[00:46:52] Beginning execution of scan trajectory in file /home/gbt/etc/config//ka-19rows80.fits
+[00:46:52] Scan duration is  315.9  
+ Moving to source
+[00:46:52] J2000 @ (22:53:57.75, 16:08:53.56)   Starting trajectory
+[00:47:02] In state Ready, waiting for state Running
+[00:47:02]     Setting State: Activating
+[00:47:15]     Setting State: Committed
+[00:47:17]     Setting State: Running
+[00:47:17] Detected state Running
+[00:47:17] *** Notice: This subscan will be numbered as scan #4 in your data reduction package.
+[00:47:17] In state Running, waiting for state Ready
+[00:52:32]     Setting State: Stopping
+[00:52:35]     Setting State: Ready
+[00:52:35] Detected state Ready
+[00:52:35] Ygor Telescope: WaitForStopping
+[00:52:35] Ending trajectory
+[00:52:35] Starting OOF map number, 2 at focus: 38.0
+[00:52:35] Beginning execution of scan trajectory in file /home/gbt/etc/config//ka-19rows80.fits
+[00:52:35] Scan duration is  315.9  
+ Moving to source
+[00:52:35] J2000 @ (22:53:57.75, 16:08:53.56)   Starting trajectory
+[00:52:46] In state Ready, waiting for state Running
+[00:52:47]     Setting State: Activating
+[00:52:52]     Setting State: Committed
+[00:52:54]     Setting State: Running
+[00:52:54] Detected state Running
+[00:52:54] *** Notice: This subscan will be numbered as scan #5 in your data reduction package.
+[00:52:54] In state Running, waiting for state Ready
+[00:58:09]     Setting State: Stopping
+[00:58:12]     Setting State: Ready
+[00:58:12] Detected state Ready
+[00:58:12] Ygor Telescope: WaitForStopping
+[00:58:12] Ending trajectory
+[00:58:12] Starting OOF map number, 3 at focus: -38.0
+[00:58:12] Beginning execution of scan trajectory in file /home/gbt/etc/config//ka-19rows80.fits
+[00:58:12] Scan duration is  315.9  
+ Moving to source
+[00:58:12] J2000 @ (22:53:57.75, 16:08:53.56)   Starting trajectory
+[00:58:22] In state Ready, waiting for state Running
+[00:58:23]     Setting State: Activating
+[00:58:32]     Setting State: Committed
+[00:58:34]     Setting State: Running
+[00:58:34] Detected state Running
+[00:58:34] *** Notice: This subscan will be numbered as scan #6 in your data reduction package.
+[00:58:34] In state Running, waiting for state Ready
+[01:03:49]     Setting State: Stopping
+[01:03:52]     Setting State: Ready
+[01:03:52] Detected state Ready
+[01:03:52] Ygor Telescope: WaitForStopping
+[01:03:52] Ending trajectory
+[01:03:52] Starting OOF data analysis.  This will take a few minutes.
+[01:03:52] The surface will be displayed when the analysis is complete in the gfm OOF plugin.
+[01:03:52] After the surface is displayed, you may transfer a zernike solution using the 'Send Selected Solution' button in the gfm OOF plugin.
+[01:03:52] Running OOF command:
+[01:03:52] /home/oof/poof64/main/oofssh gbtdata.gbt.nrao.edu /home/gbtdata/AGBT25B_386_11 4 --channel=-1 --zmax=5 --nseq=3 --online --config=/home/gbt/etc/config --beamfind=None --mbacalseq=4
+runSuccessful: True
+[01:03:53] ******** End Scheduling Block
+[01:03:53] ******** observer = Marc Pound, SB name = 03_autoOOF, project ID = AGBT25B_386
+
+how much log? 5050 id: 323928self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 5290 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 7, project:AGBT25B_386_11 
+ 323929 1266 Marc Pound 17 Catherine T. 2026-12-03 01:22:53 obs_aborted 
+#######################################################
+# A. Schmiedeke   2025.11.21
+
+Catalog('/home/astro-util/astridcats/wband_pointing.cat')
+
+beamName = '10'
+refBeam = '11'
+
+#beamName = '14'
+#refBeam = '15'
+
+freq = Freqs[setup] 
+
+Slew(primaryCalibrator)
+AutoPeak(primaryCalibrator, frequency=freq, beamName=beamName, refBeam=refBeam,elAzOrder=True)
+Break("Check and enter your pointing solutions")
+Focus(primaryCalibrator, beamName=beamName, refBeam=refBeam)
+Break("Check and enter your focus solutions")
+
+AutoPeak(primaryCalibrator, frequency=freq, beamName=beamName, refBeam=refBeam)
+#######################################################
+ LOG SESSION NUMBER 7 
+[01:22:53] ******** Begin Scheduling Block
+[01:22:53] ******** observer = Marc Pound, SB name = 04a_peakfocuspeak_Argus_primaryCalib, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[01:22:53] source : 2253+1608
+               S0.3 : 25.989
+               location : J2000 @ (22:53:57.75, 16:08:53.56)
+               Gold : P
+               OFFSET : 22.94
+[01:22:54] Slewing to source.
+[01:22:54] In state Ready, waiting for state Activating
+[01:22:54]     Setting State: Activating
+[01:22:54] Detected state Activating
+[01:22:54] In state Activating, waiting for state Ready
+[01:22:58]     Setting State: Ready
+[01:22:58] Detected state Ready
+[01:22:58] Configuring telescope.
+[01:22:59]     Setting State: Activating
+[01:23:20]     Setting State: Ready
+[01:23:21]     Setting State: Activating
+[01:23:22]     Setting State: Ready
+[01:23:22] Default values are
+[01:23:22] if3freq  =  [0]
+[01:23:22] noisecal  =  lo-ext
+[01:23:22] Configuring for backend DCR...
+[01:23:22] The bad devices are: 
+[01:23:22] ConverterFilter14
+[01:23:22] ConverterFilter2
+[01:23:22] ConverterFilter16
+[01:23:22] ConverterFilter10
+[01:23:22] ConverterFilter12
+[01:23:22] Warning: The doppler tracking frequency was not one of the specified rest frequencies. The telescope is being configured as specified but if this was not intentional, please fix and re-submit
+[01:23:22] Waiting for  ScanCoordinator to finish activating
+[01:23:22] . . . . . . . . . . . . . . . . . . . . .
+[01:23:22] Checking telescope
+[01:23:22] Configuration Complete
+[01:23:22] source : 2253+1608
+[01:23:22] Slewing to source.
+[01:23:23] In state Ready, waiting for state Activating
+[01:23:23]     Setting State: Activating
+[01:23:23] Detected state Activating
+[01:23:23] In state Activating, waiting for state Ready
+[01:23:26]     Setting State: Ready
+[01:23:26] Detected state Ready
+[01:23:26] Balancing IF system.
+[01:23:26] Balancing IFRack
+[01:23:26]     Setting State: Activating
+[01:23:26]     Setting State: Ready
+[01:23:28] the sampler values are:
+[01:23:28] RF_power 1 : 0.004882812
+[01:23:28] RF_power 2 : 1.44043
+[01:23:28] RF_power 3 : 1.333008
+[01:23:28] RF_power 4 : 0.009765625
+[01:23:28] RF_power 5 : -0.05859375
+[01:23:28] RF_power 6 : 0.0390625
+[01:23:28] RF_power 7 : 0.04394531
+[01:23:28] RF_power 8 : 0.05859375
+[01:23:28] IFRack  balance result:  1
+[01:23:28] VaneCal Track: Subscan 1 of 2
+[01:23:29] In state Ready, waiting for state Running
+[01:23:29]     Setting State: Activating
+[01:23:52]     Setting State: Committed
+[01:23:54]     Setting State: Running
+[01:23:54] Detected state Running
+[01:23:54] *** Notice: This subscan will be numbered as scan #7 in your data reduction package.
+[01:23:54] In state Running, waiting for state Ready
+[01:24:04]     Setting State: Stopping
+[01:24:06]     Setting State: Ready
+[01:24:06] Detected state Ready
+[01:24:06] Ygor Telescope: WaitForStopping
+[01:24:06] VaneCal Track: Subscan 2 of 2
+[01:24:07] In state Ready, waiting for state Running
+[01:24:08]     Setting State: Activating
+[01:24:19]     Setting State: Committed
+[01:24:21]     Setting State: Running
+[01:24:21] Detected state Running
+[01:24:21] *** Notice: This subscan will be numbered as scan #8 in your data reduction package.
+[01:24:21] In state Running, waiting for state Ready
+[01:24:31]     Setting State: Stopping
+[01:24:33]     Setting State: Ready
+[01:24:33] Detected state Ready
+[01:24:33] Ygor Telescope: WaitForStopping
+[01:24:33] Peak: Subscan 1 of 4
+[01:24:34] In state Ready, waiting for state Running
+[01:24:34]     Setting State: Activating
+[01:24:40]     Setting State: Committed
+[01:24:42]     Setting State: Running
+[01:24:42] Detected state Running
+[01:24:42] *** Notice: This subscan will be numbered as scan #9 in your data reduction package.
+[01:24:42] In state Running, waiting for state Ready
+[01:25:12]     Setting State: Stopping
+[01:25:14]     Setting State: Ready
+[01:25:14] Detected state Ready
+[01:25:14] Ygor Telescope: WaitForStopping
+[01:25:14] Peak: Subscan 2 of 4
+[01:25:14] In state Ready, waiting for state Running
+[01:25:15]     Setting State: Activating
+[01:25:19]     Setting State: Committed
+[01:25:21]     Setting State: Running
+[01:25:21] Detected state Running
+[01:25:21] *** Notice: This subscan will be numbered as scan #10 in your data reduction package.
+[01:25:21] In state Running, waiting for state Ready
+[01:25:46]     Setting State: Aborting
+[01:25:46] ygor.Telescope: RuntimeError msg: Abort detected!
+[01:25:46] ygor.Telescope: WaitForRunning: Asking abort confirmation.
+[01:25:46] 
+[01:25:46] User queried: "Abort detected! Terminate block?" waiting for reply...
+[01:25:47]     Setting State: Ready
+[01:25:50] User replied: "Yes".
+[01:25:50] Exiting scheduling block.
+runSuccessful: False
+[01:25:50] ******** End Scheduling Block
+[01:25:50] ******** observer = Marc Pound, SB name = 04a_peakfocuspeak_Argus_primaryCalib, project ID = AGBT25B_386
+
+how much log? 4888 id: 323929self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 5102 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 8, project:AGBT25B_386_11 
+ 323930 1266 Marc Pound 17 Catherine T. 2026-12-03 01:26:23 obs_aborted 
+#######################################################
+# A. Schmiedeke   2025.11.21
+
+Catalog('/home/astro-util/astridcats/wband_pointing.cat')
+
+beamName = '10'
+refBeam = '11'
+
+beamName = '14'
+refBeam = '15'
+
+freq = Freqs[setup] 
+
+Slew(primaryCalibrator)
+AutoPeak(primaryCalibrator, frequency=freq, beamName=beamName, refBeam=refBeam,elAzOrder=True)
+Break("Check and enter your pointing solutions")
+Focus(primaryCalibrator, beamName=beamName, refBeam=refBeam)
+Break("Check and enter your focus solutions")
+
+AutoPeak(primaryCalibrator, frequency=freq, beamName=beamName, refBeam=refBeam)
+#######################################################
+ LOG SESSION NUMBER 8 
+[01:26:23] ******** Begin Scheduling Block
+[01:26:23] ******** observer = Marc Pound, SB name = 04a_peakfocuspeak_Argus_primaryCalib, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[01:26:23] source : 2253+1608
+               S0.3 : 25.989
+               location : J2000 @ (22:53:57.75, 16:08:53.56)
+               Gold : P
+               OFFSET : 22.94
+[01:26:23] Slewing to source.
+[01:26:24] In state Ready, waiting for state Activating
+[01:26:24]     Setting State: Activating
+[01:26:24] Detected state Activating
+[01:26:24] In state Activating, waiting for state Ready
+[01:26:30]     Setting State: Ready
+[01:26:30] Detected state Ready
+[01:26:30] Configuring telescope.
+[01:26:31]     Setting State: Activating
+[01:26:51]     Setting State: Ready
+[01:26:52]     Setting State: Activating
+[01:26:53]     Setting State: Ready
+[01:26:53] Default values are
+[01:26:53] if3freq  =  [0]
+[01:26:53] noisecal  =  lo-ext
+[01:26:53] Configuring for backend DCR...
+[01:26:53] The bad devices are: 
+[01:26:53] ConverterFilter14
+[01:26:53] ConverterFilter2
+[01:26:53] ConverterFilter16
+[01:26:53] ConverterFilter10
+[01:26:53] ConverterFilter12
+[01:26:53] Warning: The doppler tracking frequency was not one of the specified rest frequencies. The telescope is being configured as specified but if this was not intentional, please fix and re-submit
+[01:26:53] Waiting for  ScanCoordinator to finish activating
+[01:26:53] . . . . . . . . . . . . . . . . . . . .
+[01:26:53] Checking telescope
+[01:26:53] Configuration Complete
+[01:26:53] source : 2253+1608
+[01:26:53] Slewing to source.
+[01:26:54] In state Ready, waiting for state Activating
+[01:26:54]     Setting State: Activating
+[01:26:54] Detected state Activating
+[01:26:54] In state Activating, waiting for state Ready
+[01:26:57]     Setting State: Ready
+[01:26:57] Detected state Ready
+[01:26:57] Balancing IF system.
+[01:26:57] Balancing IFRack
+[01:26:57]     Setting State: Activating
+[01:26:57]     Setting State: Ready
+[01:26:59] the sampler values are:
+[01:26:59] RF_power 1 : 0
+[01:26:59] RF_power 2 : 1.435547
+[01:26:59] RF_power 3 : 1.323242
+[01:26:59] RF_power 4 : 0.009765625
+[01:26:59] RF_power 5 : -0.06347656
+[01:26:59] RF_power 6 : 1.625977
+[01:26:59] RF_power 7 : 1.474609
+[01:26:59] RF_power 8 : 0.08300781
+[01:26:59] IFRack  balance result:  1
+[01:26:59] VaneCal Track: Subscan 1 of 2
+[01:27:00] In state Ready, waiting for state Running
+[01:27:01]     Setting State: Activating
+[01:27:23]     Setting State: Committed
+[01:27:25]     Setting State: Running
+[01:27:25] Detected state Running
+[01:27:25] *** Notice: This subscan will be numbered as scan #11 in your data reduction package.
+[01:27:25] In state Running, waiting for state Ready
+[01:27:35]     Setting State: Stopping
+[01:27:37]     Setting State: Ready
+[01:27:37] Detected state Ready
+[01:27:37] Ygor Telescope: WaitForStopping
+[01:27:37] VaneCal Track: Subscan 2 of 2
+[01:27:37] In state Ready, waiting for state Running
+[01:27:38]     Setting State: Activating
+[01:27:49]     Setting State: Committed
+[01:27:51]     Setting State: Running
+[01:27:51] Detected state Running
+[01:27:51] *** Notice: This subscan will be numbered as scan #12 in your data reduction package.
+[01:27:51] In state Running, waiting for state Ready
+[01:28:01]     Setting State: Stopping
+[01:28:03]     Setting State: Ready
+[01:28:03] Detected state Ready
+[01:28:03] Ygor Telescope: WaitForStopping
+[01:28:03] Peak: Subscan 1 of 4
+[01:28:03] In state Ready, waiting for state Running
+[01:28:04]     Setting State: Activating
+[01:28:10]     Setting State: Committed
+[01:28:12]     Setting State: Running
+[01:28:12] Detected state Running
+[01:28:12] *** Notice: This subscan will be numbered as scan #13 in your data reduction package.
+[01:28:12] In state Running, waiting for state Ready
+[01:28:42]     Setting State: Stopping
+[01:28:44]     Setting State: Ready
+[01:28:44] Detected state Ready
+[01:28:44] Ygor Telescope: WaitForStopping
+[01:28:44] Peak: Subscan 2 of 4
+[01:28:44] In state Ready, waiting for state Running
+[01:28:45]     Setting State: Activating
+[01:28:49]     Setting State: Committed
+[01:28:51]     Setting State: Running
+[01:28:51] Detected state Running
+[01:28:51] *** Notice: This subscan will be numbered as scan #14 in your data reduction package.
+[01:28:51] In state Running, waiting for state Ready
+[01:29:21]     Setting State: Stopping
+[01:29:23]     Setting State: Ready
+[01:29:23] Detected state Ready
+[01:29:23] Ygor Telescope: WaitForStopping
+[01:29:23] *** Cannot update corrections! Did not receive new corrections.
+[01:29:24] . . . . . . . . . . . . . . . . . 
+[01:29:40] 
+[01:29:40] User queried: "No corrections detected! Wait longer?" waiting for reply...
+[01:29:52] User replied: "No".
+[01:29:52] 
+[01:29:52] User queried: "No corrections! Terminate block?" waiting for reply...
+[01:29:54] User replied: "No".
+[01:29:54] Peak: Subscan 3 of 4
+[01:29:55] In state Ready, waiting for state Running
+[01:29:55]     Setting State: Activating
+[01:29:59]     Setting State: Committed
+[01:30:01]     Setting State: Running
+[01:30:01] Detected state Running
+[01:30:01] *** Notice: This subscan will be numbered as scan #15 in your data reduction package.
+[01:30:01] In state Running, waiting for state Ready
+[01:30:31]     Setting State: Stopping
+[01:30:33]     Setting State: Ready
+[01:30:33] Detected state Ready
+[01:30:33] Ygor Telescope: WaitForStopping
+[01:30:33] Peak: Subscan 4 of 4
+[01:30:34] In state Ready, waiting for state Running
+[01:30:35]     Setting State: Activating
+[01:30:38]     Setting State: Committed
+[01:30:40]     Setting State: Running
+[01:30:40] Detected state Running
+[01:30:40] *** Notice: This subscan will be numbered as scan #16 in your data reduction package.
+[01:30:40] In state Running, waiting for state Ready
+[01:31:10]     Setting State: Stopping
+[01:31:12]     Setting State: Ready
+[01:31:12] Detected state Ready
+[01:31:12] Ygor Telescope: WaitForStopping
+[01:31:13] *** Poor fit, not updating antenna's corrections.
+
+[01:31:14] 
+[01:31:14] User queried: "Check and enter your pointing solutions - Continue scheduling block?" waiting for reply...
+[01:31:29] User replied: "No".
+[01:31:29] Exiting scheduling block.
+runSuccessful: False
+[01:31:29] ******** End Scheduling Block
+[01:31:29] ******** observer = Marc Pound, SB name = 04a_peakfocuspeak_Argus_primaryCalib, project ID = AGBT25B_386
+
+how much log? 6370 id: 323930self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 6585 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 9, project:AGBT25B_386_11 
+ 323931 1266 Marc Pound 17 Catherine T. 2026-12-03 01:34:15 obs_completed 
+#######################################################
+Break("Have you switched to the desired receiver? (KFPA, X, Ka, or Q?)")
+
+rcvr = GetValue("Antenna", "receiver")
+
+if rcvr == 'Rcvr8_10':
+    # configure X
+    SetValues("ScanCoordinator", {"receiver": "Rcvr8_10"})
+    SetValues("LO1",{"restFrequency_A":9000})
+elif rcvr == 'RcvrArray18_26':
+    # configure KFPA
+    SetValues("ScanCoordinator", {"receiver": "RcvrArray18_26"})
+    SetValues("LO1",{"restFrequency_A":25000})
+elif rcvr == 'Rcvr26_40':
+    # configure Ka
+    SetValues("ScanCoordinator", {"receiver": "Rcvr26_40"})
+    SetValues("LO1",{"restFrequency_A":32000})
+elif rcvr == 'Rcvr40_52':
+    # configure Q
+    SetValues("ScanCoordinator", {"receiver": "Rcvr40_52"})
+    SetValues("LO1",{"restFrequency_A":43000})
+
+AutoPeakFocus(primaryCalibrator) 
+
+Break("Have you put the detalFocus in Script 5? And don't double click in the run window!")
+#Break ("Ask the operator to switch back to Argus. Click yes when Argus is in place.")
+
+#configure Argus
+#freq = Freqs[setup]
+#SetValues("ScanCoordinator", {"receiver": "RcvrArray75_115"})
+#SetValues("LO1",{"restFrequency_A":freq})
+#######################################################
+ LOG SESSION NUMBER 9 
+[01:34:15] ******** Begin Scheduling Block
+[01:34:15] ******** observer = Marc Pound, SB name = 04b_peakfocus_X-KFPA-Ka-Q_primaryCalib, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[01:34:15] 
+[01:34:15] User queried: "Have you switched to the desired receiver? (KFPA, X, Ka, or Q?) - Continue scheduling block?" waiting for reply...
+[01:34:17] User replied: "Yes".
+[01:34:18] Configuring telescope.
+[01:34:18]     Setting State: Activating
+[01:34:20]     Setting State: Ready
+[01:34:21]     Setting State: Activating
+[01:34:22]     Setting State: Ready
+[01:34:22] Default values are
+[01:34:22] if3freq  =  [0]
+[01:34:22] polswitch  =  thru
+[01:34:22] Configuring for backend DCR...
+[01:34:22] File containing the Receiver to backend paths has been updated, re-reading
+[01:34:22] The bad devices are: 
+[01:34:23] ConverterFilter14
+[01:34:23] ConverterFilter2
+[01:34:23] ConverterFilter16
+[01:34:23] ConverterFilter10
+[01:34:23] ConverterFilter12
+[01:34:23] Waiting for  Rcvr8_10 to finish activating
+[01:34:23] . .
+[01:34:23] Checking telescope
+[01:34:23] Warning: Configuration complete but inconsistencies were found between the M&C system and the configuration tool. Verify the configuration 
+[01:34:23] ('(manager,   ', 'parameter,  ', 'expected value, ', 'actual value )')
+[01:34:23] ('Rcvr8_10', 'lLNABias', 'swOn', 'swOff')
+[01:34:23] ('Rcvr8_10', 'rLNABias', 'swOn', 'swOff')
+[01:34:23] ('Rcvr8_10', 'lowCalPower', 'swOn', 'swOff')
+[01:34:23] ('Rcvr8_10', 'lCalDriveSelect', 'ctlExt', 'ctlMcb')
+[01:34:23] ('Rcvr8_10', 'rCalDriveSelect', 'ctlExt', 'ctlMcb')
+[01:34:23] ('Rcvr8_10', 'leftIfFilterSwitch', 'narrowband', 'wideband')
+[01:34:23] ('Rcvr8_10', 'rightIfFilterSwitch', 'narrowband', 'wideband')
+[01:34:23] source : 2253+1608
+[01:34:23] Slewing to source.
+[01:34:24] In state Ready, waiting for state Activating
+[01:34:24]     Setting State: Activating
+[01:34:24] Detected state Activating
+[01:34:24] In state Activating, waiting for state Ready
+[01:34:28]     Setting State: Ready
+[01:34:28] Detected state Ready
+[01:34:28] Balancing IF system.
+[01:34:28] Balancing IFRack
+[01:34:28]     Setting State: Activating
+[01:34:28]     Setting State: Ready
+[01:34:30] the sampler values are:
+[01:34:30] RF_power 1 : 0
+[01:34:30] RF_power 2 : 1.049805
+[01:34:30] RF_power 3 : 0.1757812
+[01:34:30] RF_power 4 : 0.9570312
+[01:34:30] RF_power 5 : -0.06347656
+[01:34:30] RF_power 6 : 1.625977
+[01:34:30] RF_power 7 : 0.2392578
+[01:34:30] RF_power 8 : 0.1171875
+[01:34:30] IFRack  balance result:  1
+[01:34:30] Peak: Subscan 1 of 4
+[01:34:31] In state Ready, waiting for state Running
+[01:34:31]     Setting State: Activating
+[01:34:53]     Setting State: Committed
+[01:34:55]     Setting State: Running
+[01:34:55] Detected state Running
+[01:34:55] *** Notice: This subscan will be numbered as scan #17 in your data reduction package.
+[01:34:55] In state Running, waiting for state Ready
+[01:35:19]     Setting State: Stopping
+[01:35:22]     Setting State: Ready
+[01:35:22] Detected state Ready
+[01:35:22] Ygor Telescope: WaitForStopping
+[01:35:22] Peak: Subscan 2 of 4
+[01:35:22] In state Ready, waiting for state Running
+[01:35:23]     Setting State: Activating
+[01:35:27]     Setting State: Committed
+[01:35:29]     Setting State: Running
+[01:35:29] Detected state Running
+[01:35:29] *** Notice: This subscan will be numbered as scan #18 in your data reduction package.
+[01:35:29] In state Running, waiting for state Ready
+[01:35:53]     Setting State: Stopping
+[01:35:58]     Setting State: Ready
+[01:35:58] Detected state Ready
+[01:35:58] Ygor Telescope: WaitForStopping
+[01:35:59] . . *** Updating antenna's pointing to az2=0.0540 and el=0.1000 arcmins
+
+[01:36:01] Peak: Subscan 3 of 4
+[01:36:02] In state Ready, waiting for state Running
+[01:36:02]     Setting State: Activating
+[01:36:10]     Setting State: Committed
+[01:36:12]     Setting State: Running
+[01:36:12] Detected state Running
+[01:36:12] *** Notice: This subscan will be numbered as scan #19 in your data reduction package.
+[01:36:12] In state Running, waiting for state Ready
+[01:36:36]     Setting State: Stopping
+[01:36:38]     Setting State: Ready
+[01:36:38] Detected state Ready
+[01:36:38] Ygor Telescope: WaitForStopping
+[01:36:38] Peak: Subscan 4 of 4
+[01:36:39] In state Ready, waiting for state Running
+[01:36:39]     Setting State: Activating
+[01:36:43]     Setting State: Committed
+[01:36:45]     Setting State: Running
+[01:36:45] Detected state Running
+[01:36:45] *** Notice: This subscan will be numbered as scan #20 in your data reduction package.
+[01:36:45] In state Running, waiting for state Ready
+[01:37:09]     Setting State: Stopping
+[01:37:12]     Setting State: Ready
+[01:37:12] Detected state Ready
+[01:37:12] Ygor Telescope: WaitForStopping
+[01:37:12] *** Updating antenna's pointing to az2=0.0540 and el=0.3209 arcmins
+
+[01:37:12] Focus: Subscan 1 of 1
+[01:37:13] In state Ready, waiting for state Running
+[01:37:13]     Setting State: Activating
+[01:37:39]     Setting State: Committed
+[01:37:41]     Setting State: Running
+[01:37:41] Detected state Running
+[01:37:41] *** Notice: This subscan will be numbered as scan #21 in your data reduction package.
+[01:37:41] In state Running, waiting for state Ready
+[01:38:41]     Setting State: Stopping
+[01:38:43]     Setting State: Ready
+[01:38:43] Detected state Ready
+[01:38:43] Ygor Telescope: WaitForStopping
+[01:38:43] *** Updating antenna's focus to -9.18 mm
+
+[01:38:44] 
+[01:38:44] User queried: "Have you put the detalFocus in Script 5? And don't double click in the run window! - Continue scheduling block?" waiting for reply...
+[01:38:54] User replied: "Yes".
+runSuccessful: True
+[01:38:54] ******** End Scheduling Block
+[01:38:54] ******** observer = Marc Pound, SB name = 04b_peakfocus_X-KFPA-Ka-Q_primaryCalib, project ID = AGBT25B_386
+
+how much log? 5798 id: 323931self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 6080 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 10, project:AGBT25B_386_11 
+ 323932 1266 Marc Pound 17 Catherine T. 2026-12-03 01:39:28 obs_completed 
+#######################################################
+## (1) determine FocusArgus and Focus[X,Ka,KFPA or Q] on primary calibrator
+##      (a) you get FocusArgus from script 04a
+##      (b) you get Focus[X,Ka,KFPA or Q] from script 04b
+## (2) calculate deltaFocus
+
+## deltaFocus = FocusArgus - Focus[X, Ka, KFPA or Q]
+#deltaFocus= 5.1          # in mm; 2023-12-16 Anika; Argus 2.7, KFPA -2.4
+#deltaFocus=6.7             # in mm; UPDATE accordingly  Argus 4.1 Xband -2.6
+#deltaFocus=7.9           # in mm; UPDATE accordingly  Argus 5.4 Xband -2.5
+#deltaFocus=10.6            #  argus 7.4 xband -3.2 17-Oct 2026
+#deltaFocus= 6.84         #  argus 0.57 xband -6.27  18-oct-26
+#deltaFocus= 10.2            #  Session 7, argus 7.6, xband -2.5 24-oct-26
+                                           # PJT: put new deltaFocus here for Sessnion 8, 11-Nov
+#deltaFocus = 4.6            # session 8
+#deltaFocus = 8.4               # session 9
+#deltaFocus = 8.0        # session 10 (caveat:  pointing argus failed. Use Dave  F's value of 8mm)
+deltaFocus=8.0       # session 11 (as above)
+
+Break("Have you switched to the desired receiver? (KFPA, X, Ka, or Q?)")
+
+rcvr = GetValue("Antenna", "receiver")
+
+if rcvr == 'Rcvr8_10':
+    # configure X
+    SetValues("ScanCoordinator", {"receiver": "Rcvr8_10"})
+    SetValues("LO1",{"restFrequency_A":9000})
+elif rcvr == 'RcvrArray18_26':
+    # configure KFPA
+    SetValues("ScanCoordinator", {"receiver": "RcvrArray18_26"})
+    SetValues("LO1",{"restFrequency_A":25000})
+elif rcvr == 'Rcvr26_40':
+    # configure Ka
+    SetValues("ScanCoordinator", {"receiver": "Rcvr26_40"})
+    SetValues("LO1",{"restFrequency_A":32000})
+elif rcvr == 'Rcvr40_52':
+    # configure Q
+    SetValues("ScanCoordinator", {"receiver": "Rcvr40_52"})
+    SetValues("LO1",{"restFrequency_A":43000})
+
+## adjust the focus properly for [X, KFPA, Ka or Q]
+##   uncomment the next three lines if you would like to adjust the
+##   focus before running peak/focus
+#lfc = float(GetValue("Antenna", "local_focus_correction,Y"))
+#new_lfc = lfc -deltaFocus
+#SetValues("Antenna", {"local_focus_correction,Y": new_lfc})
+
+AutoPeakFocus(secondaryCalibrator) 
+
+Break ("Ask the operator to switch back to Argus. Click yes when Argus is in place.")
+
+freq = Freqs[setup]
+#configure Argus
+SetValues("ScanCoordinator", {"receiver": "RcvrArray75_115"})
+SetValues("LO1",{"restFrequency_A": freq})
+
+# adjust the focus properly for Argus
+lfc = float(GetValue("Antenna", "local_focus_correction,Y"))
+new_lfc = lfc +deltaFocus
+SetValues("Antenna", {"local_focus_correction,Y": new_lfc})
+
+Comment("")
+Comment("-------------------------------")
+Comment("LFC changed  from %f  to  %f     (shift of %f  mm)"  %(float(lfc), float(new_lfc), float(deltaFocus)))
+Comment("--------------------------------")
+Comment("")
+#######################################################
+ LOG SESSION NUMBER 10 
+[01:39:28] ******** Begin Scheduling Block
+[01:39:28] ******** observer = Marc Pound, SB name = 05_peakfocus_X-KFPA-Ka-Q_secondaryCalib, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[01:39:28] 
+[01:39:28] User queried: "Have you switched to the desired receiver? (KFPA, X, Ka, or Q?) - Continue scheduling block?" waiting for reply...
+[01:39:35] User replied: "Yes".
+[01:39:36] Configuring telescope.
+[01:39:36]     Setting State: Activating
+[01:39:37]     Setting State: Ready
+[01:39:39]     Setting State: Activating
+[01:39:40]     Setting State: Ready
+[01:39:40] Default values are
+[01:39:40] if3freq  =  [0]
+[01:39:40] polswitch  =  thru
+[01:39:40] Configuring for backend DCR...
+[01:39:40] The bad devices are: 
+[01:39:40] ConverterFilter14
+[01:39:40] ConverterFilter2
+[01:39:40] ConverterFilter16
+[01:39:40] ConverterFilter10
+[01:39:40] ConverterFilter12
+[01:39:40] Waiting for  ActiveSurface to finish activating
+[01:39:40] . .
+[01:39:40] Checking telescope
+[01:39:40] Configuration Complete
+[01:39:41] source : 2107+4214
+[01:39:41] Slewing to source.
+[01:39:41] In state Ready, waiting for state Activating
+[01:39:41]     Setting State: Activating
+[01:39:41] Detected state Activating
+[01:39:41] In state Activating, waiting for state Ready
+[01:41:34]     Setting State: Ready
+[01:41:34] Detected state Ready
+[01:41:34] Balancing IF system.
+[01:41:35] Balancing IFRack
+[01:41:35]     Setting State: Activating
+[01:41:35]     Setting State: Ready
+[01:41:37] the sampler values are:
+[01:41:37] RF_power 1 : 0
+[01:41:37] RF_power 2 : 1.010742
+[01:41:37] RF_power 3 : 0.1708984
+[01:41:37] RF_power 4 : 0.9472656
+[01:41:37] RF_power 5 : -0.06835938
+[01:41:37] RF_power 6 : 1.630859
+[01:41:37] RF_power 7 : 0.2392578
+[01:41:37] RF_power 8 : 0.1171875
+[01:41:37] IFRack  balance result:  1
+[01:41:37] Peak: Subscan 1 of 4
+[01:41:37] In state Ready, waiting for state Running
+[01:41:38]     Setting State: Activating
+[01:41:45]     Setting State: Committed
+[01:41:47]     Setting State: Running
+[01:41:47] Detected state Running
+[01:41:47] *** Notice: This subscan will be numbered as scan #22 in your data reduction package.
+[01:41:47] In state Running, waiting for state Ready
+[01:42:11]     Setting State: Stopping
+[01:42:13]     Setting State: Ready
+[01:42:13] Detected state Ready
+[01:42:13] Ygor Telescope: WaitForStopping
+[01:42:13] Peak: Subscan 2 of 4
+[01:42:14] In state Ready, waiting for state Running
+[01:42:15]     Setting State: Activating
+[01:42:19]     Setting State: Committed
+[01:42:21]     Setting State: Running
+[01:42:21] Detected state Running
+[01:42:21] *** Notice: This subscan will be numbered as scan #23 in your data reduction package.
+[01:42:21] In state Running, waiting for state Ready
+[01:42:45]     Setting State: Stopping
+[01:42:47]     Setting State: Ready
+[01:42:47] Detected state Ready
+[01:42:47] Ygor Telescope: WaitForStopping
+[01:42:48] *** Updating antenna's pointing to az2=0.0683 and el=0.3209 arcmins
+
+[01:42:48] Peak: Subscan 3 of 4
+[01:42:49] In state Ready, waiting for state Running
+[01:42:49]     Setting State: Activating
+[01:42:56]     Setting State: Committed
+[01:42:58]     Setting State: Running
+[01:42:58] Detected state Running
+[01:42:58] *** Notice: This subscan will be numbered as scan #24 in your data reduction package.
+[01:42:58] In state Running, waiting for state Ready
+[01:43:22]     Setting State: Stopping
+[01:43:29]     Setting State: Ready
+[01:43:29] Detected state Ready
+[01:43:29] Ygor Telescope: WaitForStopping
+[01:43:29] Peak: Subscan 4 of 4
+[01:43:29] In state Ready, waiting for state Running
+[01:43:29]     Setting State: Activating
+[01:43:33]     Setting State: Committed
+[01:43:35]     Setting State: Running
+[01:43:35] Detected state Running
+[01:43:35] *** Notice: This subscan will be numbered as scan #25 in your data reduction package.
+[01:43:35] In state Running, waiting for state Ready
+[01:43:59]     Setting State: Stopping
+[01:44:02]     Setting State: Ready
+[01:44:02] Detected state Ready
+[01:44:02] Ygor Telescope: WaitForStopping
+[01:44:02] *** Updating antenna's pointing to az2=0.0683 and el=0.3758 arcmins
+
+[01:44:02] Focus: Subscan 1 of 1
+[01:44:03] In state Ready, waiting for state Running
+[01:44:03]     Setting State: Activating
+[01:44:29]     Setting State: Committed
+[01:44:31]     Setting State: Running
+[01:44:31] Detected state Running
+[01:44:31] *** Notice: This subscan will be numbered as scan #26 in your data reduction package.
+[01:44:31] In state Running, waiting for state Ready
+[01:45:31]     Setting State: Stopping
+[01:45:33]     Setting State: Ready
+[01:45:33] Detected state Ready
+[01:45:33] Ygor Telescope: WaitForStopping
+[01:45:34] . *** Updating antenna's focus to -8.52 mm
+
+[01:45:35] 
+[01:45:35] User queried: "Ask the operator to switch back to Argus. Click yes when Argus is in place. - Continue scheduling block?" waiting for reply...
+[01:45:53] User replied: "Yes".
+
+[01:45:53] -------------------------------
+[01:45:53] LFC changed  from -8.517618  to  -0.517618     (shift of 8.000000  mm)
+[01:45:53] --------------------------------
+
+runSuccessful: True
+[01:45:53] ******** End Scheduling Block
+[01:45:53] ******** observer = Marc Pound, SB name = 05_peakfocus_X-KFPA-Ka-Q_secondaryCalib, project ID = AGBT25B_386
+
+how much log? 5249 id: 323932self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 5466 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 11, project:AGBT25B_386_11 
+ 323933 1266 Marc Pound 17 Catherine T. 2026-12-03 01:47:49 obs_completed 
+#######################################################
+# execute X scanlines before running a peak/focus again
+# last scanlines = 69
+
+start = 12
+stop =     19
+
+
+
+ResetConfig()
+
+argus_config = """
+receiver    = 'RcvrArray75_115'
+beam = 'all'
+obstype     = 'Spectroscopy'
+backend     = 'VEGAS'
+restfreq = 115271.203
+deltafreq = 0
+bandwidth = 1080
+swmode      = 'sp_nocal'
+swtype      = 'fsw'
+swper       = 0.4
+swfreq      = -5.0, 5.0
+tint        = 1.6
+vlow        = 0
+vhigh       = 0
+vframe      = 'lsrk'
+vdef        = 'Radio'
+pol         = 'Linear'
+vegas.subband = 1
+nchan  = 16384
+sideband = 'USB' 
+"""
+
+projectDir = '/home/astro-util/projects/25B386'
+
+# Load relevant catalogs
+c = Catalog(projectDir+"/25b-386.cat") 
+
+Slew(scienceTarget)
+Configure(argus_config)
+
+# Balance the IF system and check the YIG power
+execfile('/home/astro-util/projects/Argus/OBS/balanceArgusAndCheckYIGpower_mod')
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Track() --> verify spectral setup
+Track (scienceTarget, endOffset=None, scanDuration=60., beamName='16')
+
+RALongMap(scienceTarget,
+	  Offset("J2000", 5./60., 0.0, cosv=True), # width
+	  Offset("J2000", 0.0, 4.0/60., cosv=True), # height
+	  Offset("J2000", 0.0, 2.6668/3600., cosv=True),
+	  scanDuration=358.4, beamName='C', start=start,stop=stop)
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Dec map chunks: 1-69
+#Map should only take ~<45minutes between pointings/focus
+#For large maps break into chunks using the "start" and "stop" parameters 
+
+#calibrate with  vane cal (optional at end of map to verify calibration 
+#consistency at beginning and end of map)
+#execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+
+
+#######################################################
+ LOG SESSION NUMBER 11 
+[01:47:49] ******** Begin Scheduling Block
+[01:47:49] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[01:47:49] *** Notice:Resetting the configuration. You must run another configuration before running a scan
+[01:47:49] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[01:47:49] Slewing to source.
+[01:47:50] In state Ready, waiting for state Activating
+[01:47:50]     Setting State: Activating
+[01:47:50] Detected state Activating
+[01:47:50] In state Activating, waiting for state Ready
+[01:48:16]     Setting State: Ready
+[01:48:16] Detected state Ready
+[01:48:16] Configuring telescope.
+[01:48:16]     Setting State: Activating
+[01:48:43]     Setting State: Ready
+[01:48:44]     Setting State: Activating
+[01:48:45]     Setting State: Ready
+[01:48:46] Default values are
+[01:48:46] if3freq  =  [0]
+[01:48:46] noisecal  =  lo-ext
+[01:48:46] Configuring for backend VEGAS...
+[01:48:46] The bad devices are: 
+[01:48:46] ConverterFilter14
+[01:48:46] ConverterFilter2
+[01:48:46] ConverterFilter16
+[01:48:46] ConverterFilter10
+[01:48:46] ConverterFilter12
+[01:48:46] The bad devices are: 
+[01:48:46] ConverterFilter14
+[01:48:46] ConverterFilter2
+[01:48:46] ConverterFilter16
+[01:48:46] ConverterFilter10
+[01:48:46] ConverterFilter12
+[01:48:46] Warning: more than 10% of your data will be blanked in BankC using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankD using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankG using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankH using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankA using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankB using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankE using mode MODE3 with bandwidth of 1080
+[01:48:46] Warning: more than 10% of your data will be blanked in BankF using mode MODE3 with bandwidth of 1080
+[01:48:46] Waiting for  ActiveSurface to finish activating
+[01:48:46] . . Waiting for  ScanCoordinator to finish activating
+[01:48:46] . . . . . . . . . . . . . . . . . . . . . . . . .
+[01:48:46]  Finalizing VEGAS config...
+[01:48:46] Checking telescope
+[01:48:46] Configuration Complete
+[01:48:46] Balancing IF system.
+[01:48:46] Balancing IFRack
+[01:48:48]     Setting State: Activating
+[01:48:48]     Setting State: Ready
+[01:48:48] the sampler values are:
+[01:48:48] RF_power 1 : 1.416016
+[01:48:48] RF_power 2 : 1.337891
+[01:48:48] RF_power 3 : 1.479492
+[01:48:48] RF_power 4 : 1.12793
+[01:48:48] RF_power 5 : 1.508789
+[01:48:48] RF_power 6 : 1.665039
+[01:48:48] RF_power 7 : 1.572266
+[01:48:48] RF_power 8 : 1.547852
+[01:48:48] IFRack  balance result:  1
+[01:48:48] Balancing VEGAS
+[01:48:48]     Setting State: Activating
+[01:48:49]     Setting State: Ready
+[01:48:49] VEGAS balance: Calling waitForReady(10)...
+[01:48:50]     Setting State: Activating
+[01:48:50]     Setting State: Ready
+[01:48:51]     Setting State: Activating
+[01:48:51]     Setting State: Ready
+[01:48:52]     Setting State: Activating
+[01:48:52]     Setting State: Ready
+[01:48:53]     Setting State: Activating
+[01:48:53]     Setting State: Ready
+[01:48:54]     Setting State: Activating
+[01:48:54]     Setting State: Ready
+[01:48:55]     Setting State: Activating
+[01:48:55]     Setting State: Ready
+[01:48:56]     Setting State: Activating
+[01:48:56]     Setting State: Ready
+[01:48:57]     Setting State: Activating
+[01:48:57]     Setting State: Ready
+[01:48:58]     Setting State: Activating
+[01:48:58]     Setting State: Ready
+[01:48:59]     Setting State: Activating
+[01:48:59]     Setting State: Ready
+[01:49:00] ERROR: Balance command has failed
+[01:49:00] the following attenuators need further adjustment
+[01:49:00] ConverterRack CMAttenuator16
+[01:49:03] VEGAS  balance result:  False    Setting State: Activating
+[01:49:03] Balance: Balance failed, status = 0. Check messages.
+
+[01:49:03] WARNING Balance.balance(): unknown exception:
+[01:49:03]     Setting State: Ready
+Traceback (most recent call last):
+[01:49:03]   File "/home/gbt/lib/python/telescope/gbt/config/Balance.py", line 147, in balance
+    raise RuntimeWarning(msg)
+[01:49:03] RuntimeWarning: Balance failed, status = 0. Check messages.
+[01:49:03] *** Error: Balance failed!
+[01:49:03] Balance in noninteractive mode; ignoring Failure
+
+[01:49:03] YIG voltage = 0.378000
+[01:49:03] Sufficient YIG power detect. Continuing observations.
+
+[01:49:03] Moving Vane to Cal
+[01:49:03] Track: Subscan 1 of 1
+[01:49:04] In state Ready, waiting for state Running
+[01:49:05]     Setting State: Activating
+[01:49:05]     Setting State: Committed
+[01:49:17]     Setting State: Running
+[01:49:17] Detected state Running
+[01:49:17] *** Notice: This subscan will be numbered as scan #27 in your data reduction package.
+[01:49:17] In state Running, waiting for state Ready
+[01:49:29]     Setting State: Stopping
+[01:49:31]     Setting State: Ready
+[01:49:31] Detected state Ready
+[01:49:31] Ygor Telescope: WaitForStopping
+[01:49:31]     vaneStatus: cal
+[01:49:31]     sampleTime: (0, 0.0)
+[01:49:31] Moving Vane to Obs
+[01:49:31] Track: Subscan 1 of 1
+[01:49:32] In state Ready, waiting for state Running
+[01:49:33]     Setting State: Activating
+[01:49:33]     Setting State: Committed
+[01:49:44]     Setting State: Running
+[01:49:44] Detected state Running
+[01:49:44] *** Notice: This subscan will be numbered as scan #28 in your data reduction package.
+[01:49:44] In state Running, waiting for state Ready
+[01:49:56]     Setting State: Stopping
+[01:49:58]     Setting State: Ready
+[01:49:58] Detected state Ready
+[01:49:58] Ygor Telescope: WaitForStopping
+[01:49:58]     vaneStatus: obs
+[01:49:58]     sampleTime: (61377, 6589.074458)
+[01:49:58] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[01:49:58] Track: Subscan 1 of 1
+[01:49:59] In state Ready, waiting for state Running
+[01:50:00]     Setting State: Activating
+[01:50:00]     Setting State: Committed
+[01:50:08]     Setting State: Running
+[01:50:08] Detected state Running
+[01:50:08] *** Notice: This subscan will be numbered as scan #29 in your data reduction package.
+[01:50:08] In state Running, waiting for state Ready
+[01:51:10]     Setting State: Stopping
+[01:51:12]     Setting State: Ready
+[01:51:12] Detected state Ready
+[01:51:12] Ygor Telescope: WaitForStopping
+[01:51:12] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[01:51:13] RALongMap: Subscan 12 of 91
+[01:51:13] In state Ready, waiting for state Running
+[01:51:14]     Setting State: Activating
+[01:51:14]     Setting State: Committed
+[01:51:22]     Setting State: Running
+[01:51:22] Detected state Running
+[01:51:22] *** Notice: This subscan will be numbered as scan #30 in your data reduction package.
+[01:51:22] In state Running, waiting for state Ready
+[01:57:22]     Setting State: Stopping
+[01:57:24]     Setting State: Ready
+[01:57:24] Detected state Ready
+[01:57:24] Ygor Telescope: WaitForStopping
+[01:57:24] RALongMap: Subscan 13 of 91
+[01:57:26] In state Ready, waiting for state Running
+[01:57:27]     Setting State: Activating
+[01:57:27]     Setting State: Committed
+[01:57:34]     Setting State: Running
+[01:57:34] Detected state Running
+[01:57:34] *** Notice: This subscan will be numbered as scan #31 in your data reduction package.
+[01:57:34] In state Running, waiting for state Ready
+[02:03:34]     Setting State: Stopping
+[02:03:36]     Setting State: Ready
+[02:03:36] Detected state Ready
+[02:03:36] Ygor Telescope: WaitForStopping
+[02:03:36] RALongMap: Subscan 14 of 91
+[02:03:37] In state Ready, waiting for state Running
+[02:03:38]     Setting State: Activating
+[02:03:38]     Setting State: Committed
+[02:03:45]     Setting State: Running
+[02:03:45] Detected state Running
+[02:03:45] *** Notice: This subscan will be numbered as scan #32 in your data reduction package.
+[02:03:45] In state Running, waiting for state Ready
+[02:09:45]     Setting State: Stopping
+[02:09:47]     Setting State: Ready
+[02:09:47] Detected state Ready
+[02:09:47] Ygor Telescope: WaitForStopping
+[02:09:47] RALongMap: Subscan 15 of 91
+[02:09:48] In state Ready, waiting for state Running
+[02:09:49]     Setting State: Activating
+[02:09:49]     Setting State: Committed
+[02:10:01]     Setting State: Running
+[02:10:01] Detected state Running
+[02:10:01] *** Notice: This subscan will be numbered as scan #33 in your data reduction package.
+[02:10:01] In state Running, waiting for state Ready
+[02:16:01]     Setting State: Stopping
+[02:16:04]     Setting State: Ready
+[02:16:04] Detected state Ready
+[02:16:04] Ygor Telescope: WaitForStopping
+[02:16:04] RALongMap: Subscan 16 of 91
+[02:16:05] In state Ready, waiting for state Running
+[02:16:06]     Setting State: Activating
+[02:16:06]     Setting State: Committed
+[02:16:13]     Setting State: Running
+[02:16:13] Detected state Running
+[02:16:13] *** Notice: This subscan will be numbered as scan #34 in your data reduction package.
+[02:16:13] In state Running, waiting for state Ready
+[02:22:13]     Setting State: Stopping
+[02:22:15]     Setting State: Ready
+[02:22:15] Detected state Ready
+[02:22:15] Ygor Telescope: WaitForStopping
+[02:22:15] RALongMap: Subscan 17 of 91
+[02:22:16] In state Ready, waiting for state Running
+[02:22:17]     Setting State: Activating
+[02:22:17]     Setting State: Committed
+[02:22:26]     Setting State: Running
+[02:22:26] Detected state Running
+[02:22:26] *** Notice: This subscan will be numbered as scan #35 in your data reduction package.
+[02:22:26] In state Running, waiting for state Ready
+[02:28:25]     Setting State: Stopping
+[02:28:27]     Setting State: Ready
+[02:28:27] Detected state Ready
+[02:28:27] Ygor Telescope: WaitForStopping
+[02:28:27] RALongMap: Subscan 18 of 91
+[02:28:28] In state Ready, waiting for state Running
+[02:28:29]     Setting State: Activating
+[02:28:29]     Setting State: Committed
+[02:28:36]     Setting State: Running
+[02:28:36] Detected state Running
+[02:28:36] *** Notice: This subscan will be numbered as scan #36 in your data reduction package.
+[02:28:36] In state Running, waiting for state Ready
+[02:34:36]     Setting State: Stopping
+[02:34:38]     Setting State: Ready
+[02:34:38] Detected state Ready
+[02:34:38] Ygor Telescope: WaitForStopping
+[02:34:38] RALongMap: Subscan 19 of 91
+[02:34:39] In state Ready, waiting for state Running
+[02:34:40]     Setting State: Activating
+[02:34:40]     Setting State: Committed
+[02:34:54]     Setting State: Running
+[02:34:54] Detected state Running
+[02:34:54] *** Notice: This subscan will be numbered as scan #37 in your data reduction package.
+[02:34:54] In state Running, waiting for state Ready
+[02:40:54]     Setting State: Stopping
+[02:40:56]     Setting State: Ready
+[02:40:56] Detected state Ready
+[02:40:56] Ygor Telescope: WaitForStopping
+[02:40:57] Moving Vane to Cal
+[02:40:57] Track: Subscan 1 of 1
+[02:40:58] In state Ready, waiting for state Running
+[02:40:58]     Setting State: Activating
+[02:40:59]     Setting State: Committed
+[02:41:09]     Setting State: Running
+[02:41:09] Detected state Running
+[02:41:09] *** Notice: This subscan will be numbered as scan #38 in your data reduction package.
+[02:41:09] In state Running, waiting for state Ready
+[02:41:21]     Setting State: Stopping
+[02:41:23]     Setting State: Ready
+[02:41:23] Detected state Ready
+[02:41:23] Ygor Telescope: WaitForStopping
+[02:41:23]     vaneStatus: cal
+[02:41:23]     sampleTime: (61377, 9675.117231)
+[02:41:23] Moving Vane to Obs
+[02:41:23] Track: Subscan 1 of 1
+[02:41:24] In state Ready, waiting for state Running
+[02:41:24]     Setting State: Activating
+[02:41:24]     Setting State: Committed
+[02:41:35]     Setting State: Running
+[02:41:35] Detected state Running
+[02:41:35] *** Notice: This subscan will be numbered as scan #39 in your data reduction package.
+[02:41:35] In state Running, waiting for state Ready
+[02:41:47]     Setting State: Stopping
+[02:41:49]     Setting State: Ready
+[02:41:49] Detected state Ready
+[02:41:49] Ygor Telescope: WaitForStopping
+[02:41:49]     vaneStatus: obs
+[02:41:49]     sampleTime: (61377, 9701.763176)
+runSuccessful: True
+[02:41:49] ******** End Scheduling Block
+[02:41:49] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386
+
+how much log? 12978 id: 323933self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 13193 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 12, project:AGBT25B_386_11 
+ 323934 1266 Marc Pound 17 Catherine T. 2026-12-03 02:46:09 obs_completed 
+#######################################################
+## (1) determine FocusArgus and Focus[X,Ka,KFPA or Q] on primary calibrator
+##      (a) you get FocusArgus from script 04a
+##      (b) you get Focus[X,Ka,KFPA or Q] from script 04b
+## (2) calculate deltaFocus
+
+## deltaFocus = FocusArgus - Focus[X, Ka, KFPA or Q]
+#deltaFocus= 5.1          # in mm; 2023-12-16 Anika; Argus 2.7, KFPA -2.4
+#deltaFocus=6.7             # in mm; UPDATE accordingly  Argus 4.1 Xband -2.6
+#deltaFocus=7.9           # in mm; UPDATE accordingly  Argus 5.4 Xband -2.5
+#deltaFocus=10.6            #  argus 7.4 xband -3.2 17-Oct 2026
+#deltaFocus= 6.84         #  argus 0.57 xband -6.27  18-oct-26
+#deltaFocus= 10.2            #  Session 7, argus 7.6, xband -2.5 24-oct-26
+                                           # PJT: put new deltaFocus here for Sessnion 8, 11-Nov
+#deltaFocus = 4.6            # session 8
+#deltaFocus = 8.4               # session 9
+#deltaFocus = 8.0        # session 10 (caveat:  pointing argus failed. Use Dave  F's value of 8mm)
+deltaFocus=8.0       # session 11 (as above)
+
+Break("Have you switched to the desired receiver? (KFPA, X, Ka, or Q?)")
+
+rcvr = GetValue("Antenna", "receiver")
+
+if rcvr == 'Rcvr8_10':
+    # configure X
+    SetValues("ScanCoordinator", {"receiver": "Rcvr8_10"})
+    SetValues("LO1",{"restFrequency_A":9000})
+elif rcvr == 'RcvrArray18_26':
+    # configure KFPA
+    SetValues("ScanCoordinator", {"receiver": "RcvrArray18_26"})
+    SetValues("LO1",{"restFrequency_A":25000})
+elif rcvr == 'Rcvr26_40':
+    # configure Ka
+    SetValues("ScanCoordinator", {"receiver": "Rcvr26_40"})
+    SetValues("LO1",{"restFrequency_A":32000})
+elif rcvr == 'Rcvr40_52':
+    # configure Q
+    SetValues("ScanCoordinator", {"receiver": "Rcvr40_52"})
+    SetValues("LO1",{"restFrequency_A":43000})
+
+## adjust the focus properly for [X, KFPA, Ka or Q]
+##   uncomment the next three lines if you would like to adjust the
+##   focus before running peak/focus
+#lfc = float(GetValue("Antenna", "local_focus_correction,Y"))
+#new_lfc = lfc -deltaFocus
+#SetValues("Antenna", {"local_focus_correction,Y": new_lfc})
+
+AutoPeakFocus(secondaryCalibrator) 
+
+Break ("Ask the operator to switch back to Argus. Click yes when Argus is in place.")
+
+freq = Freqs[setup]
+#configure Argus
+SetValues("ScanCoordinator", {"receiver": "RcvrArray75_115"})
+SetValues("LO1",{"restFrequency_A": freq})
+
+# adjust the focus properly for Argus
+lfc = float(GetValue("Antenna", "local_focus_correction,Y"))
+new_lfc = lfc +deltaFocus
+SetValues("Antenna", {"local_focus_correction,Y": new_lfc})
+
+Comment("")
+Comment("-------------------------------")
+Comment("LFC changed  from %f  to  %f     (shift of %f  mm)"  %(float(lfc), float(new_lfc), float(deltaFocus)))
+Comment("--------------------------------")
+Comment("")
+#######################################################
+ LOG SESSION NUMBER 12 
+[02:46:09] ******** Begin Scheduling Block
+[02:46:09] ******** observer = Marc Pound, SB name = 05_peakfocus_X-KFPA-Ka-Q_secondaryCalib, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[02:46:09] 
+[02:46:09] User queried: "Have you switched to the desired receiver? (KFPA, X, Ka, or Q?) - Continue scheduling block?" waiting for reply...
+[02:46:12] User replied: "Yes".
+[02:46:13] Configuring telescope.
+[02:46:13]     Setting State: Activating
+[02:46:14]     Setting State: Ready
+[02:46:16]     Setting State: Activating
+[02:46:17]     Setting State: Ready
+[02:46:17] Default values are
+[02:46:17] if3freq  =  [0]
+[02:46:17] polswitch  =  thru
+[02:46:17] Configuring for backend DCR...
+[02:46:17] The bad devices are: 
+[02:46:17] ConverterFilter14
+[02:46:17] ConverterFilter2
+[02:46:17] ConverterFilter16
+[02:46:17] ConverterFilter10
+[02:46:17] ConverterFilter12
+[02:46:17] Waiting for  Rcvr8_10 to finish activating
+[02:46:17] . .
+[02:46:17] Checking telescope
+[02:46:17] Configuration Complete
+[02:46:18] source : 2107+4214
+[02:46:18] Slewing to source.
+[02:46:18] In state Ready, waiting for state Activating
+[02:46:18]     Setting State: Activating
+[02:46:18] Detected state Activating
+[02:46:18] In state Activating, waiting for state Ready
+[02:46:53]     Setting State: Ready
+[02:46:53] Detected state Ready
+[02:46:53] Balancing IF system.
+[02:46:53] Balancing IFRack
+[02:46:53]     Setting State: Activating
+[02:46:53]     Setting State: Ready
+[02:46:55] the sampler values are:
+[02:46:55] RF_power 1 : 0.2099609
+[02:46:55] RF_power 2 : 0.8203125
+[02:46:55] RF_power 3 : 0.02929688
+[02:46:55] RF_power 4 : 0.7714844
+[02:46:55] RF_power 5 : 0.6005859
+[02:46:55] RF_power 6 : 1.435547
+[02:46:55] RF_power 7 : 0.4980469
+[02:46:55] RF_power 8 : 1.245117
+[02:46:55] IFRack  balance result:  1
+[02:46:55] Peak: Subscan 1 of 4
+[02:46:56] In state Ready, waiting for state Running
+[02:46:56]     Setting State: Activating
+[02:47:03]     Setting State: Committed
+[02:47:05]     Setting State: Running
+[02:47:05] Detected state Running
+[02:47:05] *** Notice: This subscan will be numbered as scan #40 in your data reduction package.
+[02:47:05] In state Running, waiting for state Ready
+[02:47:29]     Setting State: Stopping
+[02:47:38]     Setting State: Ready
+[02:47:38] Detected state Ready
+[02:47:38] Ygor Telescope: WaitForStopping
+[02:47:38] Peak: Subscan 2 of 4
+[02:47:38] In state Ready, waiting for state Running
+[02:47:39]     Setting State: Activating
+[02:47:43]     Setting State: Committed
+[02:47:45]     Setting State: Running
+[02:47:45] Detected state Running
+[02:47:45] *** Notice: This subscan will be numbered as scan #41 in your data reduction package.
+[02:47:45] In state Running, waiting for state Ready
+[02:48:09]     Setting State: Stopping
+[02:48:11]     Setting State: Ready
+[02:48:11] Detected state Ready
+[02:48:12] Ygor Telescope: WaitForStopping
+[02:48:12] *** Updating antenna's pointing to az2=0.0404 and el=0.3758 arcmins
+
+[02:48:12] Peak: Subscan 3 of 4
+[02:48:13] In state Ready, waiting for state Running
+[02:48:13]     Setting State: Activating
+[02:48:20]     Setting State: Committed
+[02:48:22]     Setting State: Running
+[02:48:22] Detected state Running
+[02:48:22] *** Notice: This subscan will be numbered as scan #42 in your data reduction package.
+[02:48:22] In state Running, waiting for state Ready
+[02:48:46]     Setting State: Stopping
+[02:48:48]     Setting State: Ready
+[02:48:48] Detected state Ready
+[02:48:48] Ygor Telescope: WaitForStopping
+[02:48:48] Peak: Subscan 4 of 4
+[02:48:49] In state Ready, waiting for state Running
+[02:48:49]     Setting State: Activating
+[02:48:53]     Setting State: Committed
+[02:48:55]     Setting State: Running
+[02:48:55] Detected state Running
+[02:48:55] *** Notice: This subscan will be numbered as scan #43 in your data reduction package.
+[02:48:55] In state Running, waiting for state Ready
+[02:49:19]     Setting State: Stopping
+[02:49:21]     Setting State: Ready
+[02:49:21] Detected state Ready
+[02:49:21] Ygor Telescope: WaitForStopping
+[02:49:22] . *** Updating antenna's pointing to az2=0.0404 and el=0.3554 arcmins
+
+[02:49:22] Focus: Subscan 1 of 1
+[02:49:23] In state Ready, waiting for state Running
+[02:49:23]     Setting State: Activating
+[02:49:49]     Setting State: Committed
+[02:49:51]     Setting State: Running
+[02:49:51] Detected state Running
+[02:49:51] *** Notice: This subscan will be numbered as scan #44 in your data reduction package.
+[02:49:51] In state Running, waiting for state Ready
+[02:50:51]     Setting State: Stopping
+[02:50:59]     Setting State: Ready
+[02:50:59] Detected state Ready
+[02:50:59] Ygor Telescope: WaitForStopping
+[02:51:00] . *** Updating antenna's focus to -6.35 mm
+
+[02:51:01] 
+[02:51:01] User queried: "Ask the operator to switch back to Argus. Click yes when Argus is in place. - Continue scheduling block?" waiting for reply...
+[02:51:05] User replied: "Yes".
+
+[02:51:05] -------------------------------
+[02:51:05] LFC changed  from -6.345513  to  1.654487     (shift of 8.000000  mm)
+[02:51:05] --------------------------------
+
+runSuccessful: True
+[02:51:05] ******** End Scheduling Block
+[02:51:05] ******** observer = Marc Pound, SB name = 05_peakfocus_X-KFPA-Ka-Q_secondaryCalib, project ID = AGBT25B_386
+
+how much log? 5252 id: 323934self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 5469 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 13, project:AGBT25B_386_11 
+ 323935 1266 Marc Pound 17 Catherine T. 2026-12-03 02:54:28 obs_aborted 
+#######################################################
+# execute X scanlines before running a peak/focus again
+# last scanlines = 69
+
+start = 20
+stop =  24
+
+
+
+ResetConfig()
+
+argus_config = """
+receiver    = 'RcvrArray75_115'
+beam = 'all'
+obstype     = 'Spectroscopy'
+backend     = 'VEGAS'
+restfreq = 115271.203
+deltafreq = 0
+bandwidth = 1080
+swmode      = 'sp_nocal'
+swtype      = 'fsw'
+swper       = 0.4
+swfreq      = -5.0, 5.0
+tint        = 1.6
+vlow        = 0
+vhigh       = 0
+vframe      = 'lsrk'
+vdef        = 'Radio'
+pol         = 'Linear'
+vegas.subband = 1
+nchan  = 16384
+sideband = 'USB' 
+"""
+
+projectDir = '/home/astro-util/projects/25B386'
+
+# Load relevant catalogs
+c = Catalog(projectDir+"/25b-386.cat") 
+
+Slew(scienceTarget)
+Configure(argus_config)
+
+# Balance the IF system and check the YIG power
+execfile('/home/astro-util/projects/Argus/OBS/balanceArgusAndCheckYIGpower_mod')
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Track() --> verify spectral setup
+Track (scienceTarget, endOffset=None, scanDuration=60., beamName='16')
+
+RALongMap(scienceTarget,
+	  Offset("J2000", 5./60., 0.0, cosv=True), # width
+	  Offset("J2000", 0.0, 4.0/60., cosv=True), # height
+	  Offset("J2000", 0.0, 2.6668/3600., cosv=True),
+	  scanDuration=358.4, beamName='C', start=start,stop=stop)
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Dec map chunks: 1-69
+#Map should only take ~<45minutes between pointings/focus
+#For large maps break into chunks using the "start" and "stop" parameters 
+
+#calibrate with  vane cal (optional at end of map to verify calibration 
+#consistency at beginning and end of map)
+#execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+
+
+#######################################################
+ LOG SESSION NUMBER 13 
+[02:54:28] ******** Begin Scheduling Block
+[02:54:28] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[02:54:28] *** Notice:Resetting the configuration. You must run another configuration before running a scan
+[02:54:28] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[02:54:29] Slewing to source.
+[02:54:29] In state Ready, waiting for state Activating
+[02:54:29]     Setting State: Activating
+[02:54:29] Detected state Activating
+[02:54:29] In state Activating, waiting for state Ready
+[02:55:14]     Setting State: Ready
+[02:55:14] Detected state Ready
+[02:55:14] Configuring telescope.
+[02:55:17] Default values are
+[02:55:17] if3freq  =  [0]
+[02:55:17] noisecal  =  lo-ext
+[02:55:17] Configuring for backend VEGAS...
+[02:55:17] The bad devices are: 
+[02:55:17] ConverterFilter14
+[02:55:17] ConverterFilter2
+[02:55:17] ConverterFilter16
+[02:55:17] ConverterFilter10
+[02:55:17] ConverterFilter12
+[02:55:17] The bad devices are: 
+[02:55:17] ConverterFilter14
+[02:55:17] ConverterFilter2
+[02:55:17] ConverterFilter16
+[02:55:17] ConverterFilter10
+[02:55:17] ConverterFilter12
+[02:55:17] Warning: more than 10% of your data will be blanked in BankC using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankD using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankG using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankH using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankA using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankB using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankE using mode MODE3 with bandwidth of 1080
+[02:55:17] Warning: more than 10% of your data will be blanked in BankF using mode MODE3 with bandwidth of 1080
+
+[02:55:17]  Finalizing VEGAS config...
+[02:55:17] Checking telescope
+[02:55:17] Configuration Complete
+[02:55:17] Balancing IF system.
+[02:55:17] Balancing IFRack
+[02:55:19] the sampler values are:
+[02:55:19] RF_power 1 : 0.08789062
+[02:55:19] RF_power 2 : 2.5
+[02:55:19] RF_power 3 : 0.02441406
+[02:55:19] RF_power 4 : 0.078125
+[02:55:19] RF_power 5 : 0.09765625
+[02:55:19] RF_power 6 : 0.4248047
+[02:55:19] RF_power 7 : 0.1806641
+[02:55:19] RF_power 8 : 0.5566406
+[02:55:20] IFRack  balance result:  1
+[02:55:20] Balancing VEGAS
+[02:55:21] VEGAS balance: Calling waitForReady(10)...
+[02:55:28]     Setting State: Activating
+[02:55:28]     Setting State: Aborting
+[02:55:28]     Setting State: Ready
+[02:55:28]     Setting State: Activating
+[02:55:28]     Setting State: Aborting
+[02:55:28]     Setting State: Ready
+[02:55:28]     Setting State: Activating
+[02:55:31] ERROR: Balance command has failed
+[02:55:31] the following attenuators need further adjustment
+[02:55:31] ConverterRack CMAttenuator3
+[02:55:31] ConverterRack CMAttenuator11
+[02:55:32] VEGAS  balance result:  False
+[02:55:32] Balance: Balance failed, status = 0. Check messages.
+[02:55:32] WARNING Balance.balance(): unknown exception:
+[02:55:32] Traceback (most recent call last):
+[02:55:32]   File "/home/gbt/lib/python/telescope/gbt/config/Balance.py", line 147, in balance
+    raise RuntimeWarning(msg)
+[02:55:32] RuntimeWarning: Balance failed, status = 0. Check messages.
+[02:55:32] *** Error: Balance failed!
+[02:55:32] Balance in noninteractive mode; ignoring Failure
+
+[02:55:32] YIG voltage = 0.002000
+[02:55:32] Insufficient YIG power detected. Rebalancing  (1/2).
+
+[02:55:32] Balancing IF system.
+[02:55:33] Balancing IFRack
+[02:55:35] the sampler values are:
+[02:55:35] RF_power 1 : 0.3027344
+[02:55:35] RF_power 2 : 1.586914
+[02:55:35] RF_power 3 : 0.4638672
+[02:55:35] RF_power 4 : 0.078125
+[02:55:35] RF_power 5 : 0.09765625
+[02:55:35] RF_power 6 : 0.4248047
+[02:55:35] RF_power 7 : 0.1757812
+[02:55:35] RF_power 8 : 0.5566406
+[02:55:35] IFRack  balance result:  1
+[02:55:35] Balancing VEGAS
+[02:55:36] VEGAS balance: Calling waitForReady(10)...
+[02:55:38]     Setting State: Ready
+[02:55:39]     Setting State: Activating
+[02:55:39]     Setting State: Ready
+[02:55:40]     Setting State: Activating
+[02:55:40]     Setting State: Ready
+[02:55:41]     Setting State: Activating
+[02:55:41]     Setting State: Ready
+[02:55:42]     Setting State: Activating
+[02:55:42]     Setting State: Ready
+[02:55:43]     Setting State: Activating
+[02:55:43]     Setting State: Ready
+[02:55:44]     Setting State: Activating
+[02:55:44]     Setting State: Ready
+[02:55:45]     Setting State: Activating
+[02:55:45]     Setting State: Ready
+[02:55:46]     Setting State: Activating
+[02:55:47]     Setting State: Ready
+[02:55:47] ERROR: Balance command has failed
+[02:55:47] the following attenuators need further adjustment
+[02:55:47] ConverterRack CMAttenuator3
+[02:55:47] ConverterRack CMAttenuator11
+[02:55:48] VEGAS  balance result:  False
+[02:55:48]     Setting State: Activating[02:55:48] Balance: Balance failed, status = 0. Check messages.
+
+[02:55:48] WARNING Balance.balance(): unknown exception:
+[02:55:48]     Setting State: Ready
+[02:55:48] Traceback (most recent call last):
+[02:55:48]   File "/home/gbt/lib/python/telescope/gbt/config/Balance.py", line 147, in balance
+    raise RuntimeWarning(msg)
+[02:55:48] RuntimeWarning: Balance failed, status = 0. Check messages.
+[02:55:48] *** Error: Balance failed!
+[02:55:48] Balance in noninteractive mode; ignoring Failure
+
+[02:55:49] YIG voltage = 0.002000
+[02:55:49] Insufficient YIG power detected. Rebalancing  (2/2).
+
+[02:55:49] Balancing IF system.
+[02:55:49] Balancing IFRack
+[02:55:51] the sampler values are:
+[02:55:51] RF_power 1 : 0.3076172
+[02:55:51] RF_power 2 : 1.59668
+[02:55:51] RF_power 3 : 0.46875
+[02:55:51] RF_power 4 : 0.07324219
+[02:55:51] RF_power 5 : 0.3173828
+[02:55:51] RF_power 6 : 1.337891
+[02:55:51] RF_power 7 : 0.3710938
+[02:55:51] RF_power 8 : 0.7177734
+[02:55:51] IFRack  balance result:  1
+[02:55:51] Balancing VEGAS
+[02:55:52]     Setting State: Activating
+[02:55:52]     Setting State: Ready
+[02:55:53] VEGAS balance: Calling waitForReady(10)...
+[02:55:53]     Setting State: Activating
+[02:55:53]     Setting State: Ready
+[02:55:53]     Setting State: Activating
+[02:55:53]     Setting State: Ready
+[02:55:54]     Setting State: Activating
+[02:55:54]     Setting State: Ready
+[02:55:55]     Setting State: Activating
+[02:55:55]     Setting State: Ready
+[02:55:56]     Setting State: Activating
+[02:55:56]     Setting State: Ready
+[02:55:57]     Setting State: Activating
+[02:55:57]     Setting State: Ready
+[02:55:58]     Setting State: Activating
+[02:55:58]     Setting State: Ready
+[02:55:59]     Setting State: Activating
+[02:55:59]     Setting State: Ready
+[02:56:00]     Setting State: Activating
+[02:56:00]     Setting State: Ready
+[02:56:01]     Setting State: Activating
+[02:56:01]     Setting State: Ready
+[02:56:02]     Setting State: Activating
+[02:56:02]     Setting State: Ready
+[02:56:03] ERROR: Balance command has failed
+[02:56:03] the following attenuators need further adjustment
+[02:56:03] ConverterRack CMAttenuator3
+[02:56:03] ConverterRack CMAttenuator11
+[02:56:04] VEGAS  balance result:  False    Setting State: Activating
+
+[02:56:04] Balance: Balance failed, status = 0. Check messages.
+[02:56:04]     Setting State: Ready[02:56:04] WARNING Balance.balance(): unknown exception:
+
+[02:56:04] Traceback (most recent call last):
+[02:56:04]   File "/home/gbt/lib/python/telescope/gbt/config/Balance.py", line 147, in balance
+    raise RuntimeWarning(msg)
+[02:56:04] RuntimeWarning: Balance failed, status = 0. Check messages.
+[02:56:04] *** Error: Balance failed!
+[02:56:04] Balance in noninteractive mode; ignoring Failure
+[02:56:04] Could not get enough power to Argus YIG after 3 Balance attempts. Should abort script.
+[02:56:04] 
+[02:56:04] User queried: "Attempted 3 times to balance Argus, YIG power still too low (0.002). 
+ Click No to abort the scheduling block and have the instrument checked.
+ - Continue scheduling block?" waiting for reply...
+[02:56:22] User replied: "No".
+[02:56:22] Exiting scheduling block.
+runSuccessful: False
+[02:56:22] ******** End Scheduling Block
+[02:56:22] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386
+
+how much log? 8575 id: 323935self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 8789 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 14, project:AGBT25B_386_11 
+ 323936 1266 Marc Pound 17 Catherine T. 2026-12-03 02:56:41 obs_aborted 
+#######################################################
+# execute X scanlines before running a peak/focus again
+# last scanlines = 69
+
+start = 20
+stop =  24
+
+
+
+ResetConfig()
+
+argus_config = """
+receiver    = 'RcvrArray75_115'
+beam = 'all'
+obstype     = 'Spectroscopy'
+backend     = 'VEGAS'
+restfreq = 115271.203
+deltafreq = 0
+bandwidth = 1080
+swmode      = 'sp_nocal'
+swtype      = 'fsw'
+swper       = 0.4
+swfreq      = -5.0, 5.0
+tint        = 1.6
+vlow        = 0
+vhigh       = 0
+vframe      = 'lsrk'
+vdef        = 'Radio'
+pol         = 'Linear'
+vegas.subband = 1
+nchan  = 16384
+sideband = 'USB' 
+"""
+
+projectDir = '/home/astro-util/projects/25B386'
+
+# Load relevant catalogs
+c = Catalog(projectDir+"/25b-386.cat") 
+
+Slew(scienceTarget)
+Configure(argus_config)
+
+# Balance the IF system and check the YIG power
+execfile('/home/astro-util/projects/Argus/OBS/balanceArgusAndCheckYIGpower_mod')
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Track() --> verify spectral setup
+Track (scienceTarget, endOffset=None, scanDuration=60., beamName='16')
+
+RALongMap(scienceTarget,
+	  Offset("J2000", 5./60., 0.0, cosv=True), # width
+	  Offset("J2000", 0.0, 4.0/60., cosv=True), # height
+	  Offset("J2000", 0.0, 2.6668/3600., cosv=True),
+	  scanDuration=358.4, beamName='C', start=start,stop=stop)
+
+#Calibrate with  vane cal after config and balance
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+#Dec map chunks: 1-69
+#Map should only take ~<45minutes between pointings/focus
+#For large maps break into chunks using the "start" and "stop" parameters 
+
+#calibrate with  vane cal (optional at end of map to verify calibration 
+#consistency at beginning and end of map)
+#execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+
+
+#######################################################
+ LOG SESSION NUMBER 14 
+[02:56:41] ******** Begin Scheduling Block
+[02:56:41] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[02:56:41] *** Notice:Resetting the configuration. You must run another configuration before running a scan
+[02:56:41] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[02:56:42] Slewing to source.
+[02:56:42] In state Ready, waiting for state Activating
+[02:56:42]     Setting State: Activating
+[02:56:42] Detected state Activating
+[02:56:42] In state Activating, waiting for state Ready
+[02:56:46]     Setting State: Ready
+[02:56:46] Detected state Ready
+[02:56:46] Configuring telescope.
+[02:56:46]     Setting State: Activating
+[02:57:09]     Setting State: Ready
+[02:57:10]     Setting State: Activating
+[02:57:11]     Setting State: Ready
+[02:57:11] Default values are
+[02:57:11] if3freq  =  [0]
+[02:57:11] noisecal  =  lo-ext
+[02:57:11] Configuring for backend VEGAS...
+[02:57:11] The bad devices are: 
+[02:57:11] ConverterFilter14
+[02:57:11] ConverterFilter2
+[02:57:11] ConverterFilter16
+[02:57:11] ConverterFilter10
+[02:57:11] ConverterFilter12
+[02:57:11] The bad devices are: 
+[02:57:11] ConverterFilter14
+[02:57:11] ConverterFilter2
+[02:57:11] ConverterFilter16
+[02:57:11] ConverterFilter10
+[02:57:11] ConverterFilter12
+[02:57:11] Warning: more than 10% of your data will be blanked in BankC using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankD using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankG using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankH using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankA using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankB using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankE using mode MODE3 with bandwidth of 1080
+[02:57:11] Warning: more than 10% of your data will be blanked in BankF using mode MODE3 with bandwidth of 1080
+[02:57:11] Waiting for  ScanCoordinator to finish activating
+[02:57:11] . . . . . . . . . . . . . . . . . . . . . . .
+[02:57:11]  Finalizing VEGAS config...
+[02:57:11] Checking telescope
+[02:57:11] Configuration Complete
+[02:57:12] Balancing IF system.
+[02:57:12] Balancing IFRack
+[02:57:14] the sampler values are:
+[02:57:14] RF_power 1 : 1.328125
+[02:57:14] RF_power 2 : 1.376953
+[02:57:14] RF_power 3 : 1.503906
+[02:57:14] RF_power 4 : 1.274414
+[02:57:14] RF_power 5 : 1.713867
+[02:57:14] RF_power 6 : 1.489258
+[02:57:14] RF_power 7 : 1.396484
+[02:57:14] RF_power 8 : 2.275391
+[02:57:14] IFRack  balance result:  1
+[02:57:14] Balancing VEGAS
+[02:57:14]     Setting State: Activating
+[02:57:14]     Setting State: Ready
+[02:57:14]     Setting State: Activating
+[02:57:15]     Setting State: Ready
+[02:57:15] VEGAS balance: Calling waitForReady(10)...
+[02:57:16]     Setting State: Activating
+[02:57:16]     Setting State: Ready
+[02:57:17]     Setting State: Activating
+[02:57:17]     Setting State: Ready
+[02:57:18]     Setting State: Activating
+[02:57:18]     Setting State: Ready
+[02:57:19]     Setting State: Activating
+[02:57:19]     Setting State: Ready
+[02:57:20]     Setting State: Activating
+[02:57:20]     Setting State: Ready
+[02:57:21]     Setting State: Activating
+[02:57:21]     Setting State: Ready
+[02:57:22]     Setting State: Activating
+[02:57:22]     Setting State: Ready
+[02:57:23]     Setting State: Activating
+[02:57:23]     Setting State: Ready
+[02:57:24]     Setting State: Activating
+[02:57:24]     Setting State: Ready
+[02:57:25]     Setting State: Activating
+[02:57:25]     Setting State: Ready
+[02:57:26] ERROR: Balance command has failed
+[02:57:26] the following attenuators need further adjustment
+[02:57:26] ConverterRack CMAttenuator16
+[02:57:27] VEGAS  balance result:  False
+[02:57:27] Balance: Balance failed, status = 0. Check messages.
+[02:57:27] WARNING Balance.balance(): unknown exception:
+[02:57:27]     Setting State: Activating[02:57:27] Traceback (most recent call last):
+
+[02:57:27]   File "/home/gbt/lib/python/telescope/gbt/config/Balance.py", line 147, in balance
+    raise RuntimeWarning(msg)
+[02:57:27]     Setting State: Ready[02:57:27] RuntimeWarning: Balance failed, status = 0. Check messages.
+
+[02:57:27] *** Error: Balance failed!
+[02:57:27] Balance in noninteractive mode; ignoring Failure
+
+[02:57:27] YIG voltage = 0.379000
+[02:57:27] Sufficient YIG power detect. Continuing observations.
+
+[02:57:27] Moving Vane to Cal
+[02:57:27] Track: Subscan 1 of 1
+[02:57:28] In state Ready, waiting for state Running
+[02:57:29]     Setting State: Activating
+[02:57:29]     Setting State: Committed
+[02:57:43]     Setting State: Running
+[02:57:43] Detected state Running
+[02:57:43] *** Notice: This subscan will be numbered as scan #45 in your data reduction package.
+[02:57:43] In state Running, waiting for state Ready
+[02:57:55]     Setting State: Stopping
+[02:57:57]     Setting State: Ready
+[02:57:57] Detected state Ready
+[02:57:57] Ygor Telescope: WaitForStopping
+[02:57:57]     vaneStatus: cal
+[02:57:57]     sampleTime: (61377, 10667.801452)
+[02:57:57] Moving Vane to Obs
+[02:57:57] Track: Subscan 1 of 1
+[02:57:58] In state Ready, waiting for state Running
+[02:57:58]     Setting State: Activating
+[02:57:59]     Setting State: Committed
+[02:58:09]     Setting State: Running
+[02:58:09] Detected state Running
+[02:58:09] *** Notice: This subscan will be numbered as scan #46 in your data reduction package.
+[02:58:09] In state Running, waiting for state Ready
+[02:58:21]     Setting State: Stopping
+[02:58:23]     Setting State: Ready
+[02:58:23] Detected state Ready
+[02:58:23] Ygor Telescope: WaitForStopping
+[02:58:23]     vaneStatus: obs
+[02:58:23]     sampleTime: (61377, 10694.948754)
+[02:58:23] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[02:58:23] Track: Subscan 1 of 1
+[02:58:24] In state Ready, waiting for state Running
+[02:58:25]     Setting State: Activating
+[02:58:25]     Setting State: Committed
+[02:58:32]     Setting State: Running
+[02:58:32] Detected state Running
+[02:58:32] *** Notice: This subscan will be numbered as scan #47 in your data reduction package.
+[02:58:32] In state Running, waiting for state Ready
+[02:59:34]     Setting State: Stopping
+[02:59:36]     Setting State: Ready
+[02:59:36] Detected state Ready
+[02:59:36] Ygor Telescope: WaitForStopping
+[02:59:36] source : PelicanCenter
+               VELDEF : VRAD-LSR
+               location : J2000 @ (20:51:08.07, 44:26:35.30)
+               velocitydefinition : Radio
+               VELOCITY : 0.0
+               restframe : KinematicalLSR
+[02:59:36] RALongMap: Subscan 20 of 91
+[02:59:37] In state Ready, waiting for state Running
+[02:59:38]     Setting State: Activating
+[02:59:38]     Setting State: Committed
+[02:59:46]     Setting State: Running
+[02:59:46] Detected state Running
+[02:59:46] *** Notice: This subscan will be numbered as scan #48 in your data reduction package.
+[02:59:46] In state Running, waiting for state Ready
+[03:05:46]     Setting State: Stopping
+[03:05:48]     Setting State: Ready
+[03:05:48] Detected state Ready
+[03:05:48] Ygor Telescope: WaitForStopping
+[03:05:48] RALongMap: Subscan 21 of 91
+[03:05:49] In state Ready, waiting for state Running
+[03:05:50]     Setting State: Activating
+[03:05:50]     Setting State: Committed
+[03:05:57]     Setting State: Running
+[03:05:57] Detected state Running
+[03:05:57] *** Notice: This subscan will be numbered as scan #49 in your data reduction package.
+[03:05:57] In state Running, waiting for state Ready
+[03:11:57]     Setting State: Stopping
+[03:11:59]     Setting State: Ready
+[03:11:59] Detected state Ready
+[03:11:59] Ygor Telescope: WaitForStopping
+[03:11:59] RALongMap: Subscan 22 of 91
+[03:12:00] In state Ready, waiting for state Running
+[03:12:01]     Setting State: Activating
+[03:12:01]     Setting State: Committed
+[03:12:09]     Setting State: Running
+[03:12:09] Detected state Running
+[03:12:09] *** Notice: This subscan will be numbered as scan #50 in your data reduction package.
+[03:12:09] In state Running, waiting for state Ready
+[03:18:09]     Setting State: Stopping
+[03:18:11]     Setting State: Ready
+[03:18:11] Detected state Ready
+[03:18:12] Ygor Telescope: WaitForStopping
+[03:18:12] RALongMap: Subscan 23 of 91
+[03:18:13] In state Ready, waiting for state Running
+[03:18:13]     Setting State: Activating
+[03:18:14]     Setting State: Committed
+[03:18:21]     Setting State: Running
+[03:18:21] Detected state Running
+[03:18:21] *** Notice: This subscan will be numbered as scan #51 in your data reduction package.
+[03:18:21] In state Running, waiting for state Ready
+[03:24:21]     Setting State: Stopping
+[03:24:23]     Setting State: Ready
+[03:24:23] Detected state Ready
+[03:24:23] Ygor Telescope: WaitForStopping
+[03:24:23] RALongMap: Subscan 24 of 91
+[03:24:24] In state Ready, waiting for state Running
+[03:24:25]     Setting State: Activating
+[03:24:25]     Setting State: Committed
+[03:24:26]     Setting State: Aborting
+[03:24:26] ygor.Telescope: RuntimeError msg: Abort detected!
+[03:24:27] ygor.Telescope: WaitForRunning: Asking abort confirmation.
+[03:24:27] 
+[03:24:27] User queried: "Abort detected! Terminate block?" waiting for reply...
+[03:24:28]     Setting State: Ready
+[03:24:30] User replied: "Yes".
+[03:24:30] Exiting scheduling block.
+runSuccessful: False
+[03:24:30] ******** End Scheduling Block
+[03:24:30] ******** observer = Marc Pound, SB name = 06d_observe_co, project ID = AGBT25B_386
+
+how much log? 10015 id: 323936self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 10230 
+#######################################################
+ 
+ 
+#######################################################
+ SCRIPT NUMBER 15, project:AGBT25B_386_11 
+ 323937 1266 Marc Pound 17 Catherine T. 2026-12-03 03:24:36 obs_completed 
+#######################################################
+execfile("/home/astro-util/projects/Argus/OBS/argus_vanecal")
+
+
+
+#######################################################
+ LOG SESSION NUMBER 15 
+[03:24:36] ******** Begin Scheduling Block
+[03:24:36] ******** observer = Marc Pound, SB name = vanecal, project ID = AGBT25B_386, date = 03 Dec 2026
+
+[03:24:37] Moving Vane to Cal
+[03:24:37] Track: Subscan 1 of 1
+[03:24:38] In state Ready, waiting for state Running
+[03:24:39]     Setting State: Activating
+[03:24:39]     Setting State: Committed
+[03:24:54]     Setting State: Running
+[03:24:54] Detected state Running
+[03:24:54] *** Notice: This subscan will be numbered as scan #53 in your data reduction package.
+[03:24:54] In state Running, waiting for state Ready
+[03:25:06]     Setting State: Stopping
+[03:25:08]     Setting State: Ready
+[03:25:08] Detected state Ready
+[03:25:08] Ygor Telescope: WaitForStopping
+[03:25:08]     vaneStatus: cal
+[03:25:08]     sampleTime: (61377, 12295.411822)
+[03:25:08] Moving Vane to Obs
+[03:25:08] Track: Subscan 1 of 1
+[03:25:09] In state Ready, waiting for state Running
+[03:25:10]     Setting State: Activating
+[03:25:10]     Setting State: Committed
+[03:25:21]     Setting State: Running
+[03:25:21] Detected state Running
+[03:25:21] *** Notice: This subscan will be numbered as scan #54 in your data reduction package.
+[03:25:21] In state Running, waiting for state Ready
+[03:25:33]     Setting State: Stopping
+[03:25:35]     Setting State: Ready
+[03:25:35] Detected state Ready
+[03:25:35] Ygor Telescope: WaitForStopping
+[03:25:35]     vaneStatus: obs
+[03:25:35]     sampleTime: (61377, 12326.608284)
+runSuccessful: True
+[03:25:35] ******** End Scheduling Block
+[03:25:35] ******** observer = Marc Pound, SB name = vanecal, project ID = AGBT25B_386
+
+how much log? 1598 id: 323937self.history: <gbt.turtle.database.History.History instance at 0x7f658c776280>self.history.connection: <gbt.turtle.database.TurtleConnection.TurtleConnection instance at 0x7f658c776500>how much converted log? 1812 
+#######################################################
