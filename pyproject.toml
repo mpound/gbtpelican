@@ -1,0 +1,40 @@
+[project]
+name = "gbtpelican"
+version = "0.1.0"
+description = "Reduction scripts for GBT project AGBT25B_386 (Pelican Nebula, ARGUS HCO+/HCN)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Marc Pound", email = "mpound@umd.edu" },
+  { name = "Peter Teuben", email = "teuben@umd.edu" },
+]
+dependencies = [
+  "numpy==2.4.3",
+  "pandas==3.0.1",
+  "astropy==7.2.0",
+  "dysh",           # from GitHub main, see [tool.uv.sources]
+  "radio-beam",     # maskmoment
+  "spectral-cube",  # maskmoment
+  "gbtpipe",        # weather code
+  "blessings",      # gbtpipe import-time dep it doesn't declare
+  "fitsio==1.3.0",         # gbtpipe import-time dep it doesn't declare
+]
+
+[project.optional-dependencies]
+nb = [
+  "jupyter",
+  "jupyterlab",
+  "ipympl",
+  "jupyter-nbextensions-configurator>=0.6.4",
+  "jupyterlab-templates>=0.5.3",
+  "jupyter-app-launcher>=0.3.1",
+  "jupyterlab-lsp>=5.2.0",
+]
+
+[tool.uv]
+package = false   # scripts only; uv sync builds the environment, never installs this repo
+
+[tool.uv.sources]
+dysh = { git = "https://github.com/GreenBankObservatory/dysh", branch = "main" }
+#gbtpipe = { git = "https://github.com/mpound/gbtpipe", branch = "dysh-updates" }  # fixes as create the dysh OTF-FS script
+gbtpipe = { git = "https://github.com/GBTSpectroscopy/gbtpipe", branch = "master" }  # fixes as create the dysh OTF-FS script

@@ -17,7 +17,16 @@ Reduces one spectral line for selected feeds using `dysh` (`GBTFITSLoad`, `ScanB
 - Per-session reduction parameters live in a whitespace-delimited table (`input.tab`, `#` comments): Project, Date, Session, Line, RestFreq(GHz), startchan, nchan, baseline order, tau (zenith opacity), and a comma-separated scan list. One row per (session, line). Only rows matching `--line` are processed; each is loaded from a directory named `{Project}_{Session}` (e.g. `AGBT25B_386_03`) relative to the current directory.
 - Per row, per feed: `sdf.getfs(...)` (frequency-switched, `ifnum=0, plnum=0`, channel-sliced, opacity-corrected, units Ta or Jy) is appended to `LineParams.final_sb`. If baseline order >= 0, `baseline()` fits a polynomial to each feed's time-average and subtracts it from the ScanBlock. `LineParams.write` concatenates feed ScanBlocks and writes SDFITS (default `pelican_{LINE}_Session{N}.sdfits`).
 - Known quirks (verify before relying on them):   `--split` and `--nchan` are parsed but unused. Helper functions at the top (`plotbeams`, `ralongmapview`, `pointing_errors`, `specplot`) are for interactive/notebook use and rely on the `pelicancenter` global defined under `__main__`.
-- Requires Python >= 3.10 (uses `str | u.Unit` annotations) and `dysh`.
+- Requires Python >= 3.11 (per `pyproject.toml`) and `dysh`; see Environment below.
+
+## Environment (uv)
+
+`pyproject.toml` exists only to make a reproducible environment with `uv sync` (run scripts with `uv run ./pelican.py ...`). It is not an installable package: `[tool.uv] package = false`, no `[build-system]`, so do not add packaging config (the flat repo layout breaks setuptools auto-discovery anyway). Commit `uv.lock`; `.venv` is git-ignored.
+
+- `dysh` is installed from GitHub `main` (`[tool.uv.sources]`), not PyPI, and the commit is pinned in `uv.lock`. Refresh with `uv lock --upgrade-package dysh`.
+- `gbtpipe` is not on PyPI; it comes from Marc's fork `mpound/gbtpipe`, branch `dysh-updates` (upstream `GBTSpectroscopy/gbtpipe`, no push access), which carries the `Weather` per-request cache fix. Switch back to upstream once that fix is merged there. Its package metadata lists only `astropy`, but `import gbtpipe` also needs `blessings` and `fitsio`, so those are listed explicitly. Its other imports (`cygrid`, `sklearn`, `lmfit`, `pyspeckit`) are optional or lazy; the `pyspeckit not found` warning on import is harmless.
+- `radio-beam` and `spectral-cube` are for `maskmoment`. The `nb` extra (`uv sync --extra nb`) adds Jupyter.
+- The local `gbtpipe/` clone is not used by uv.
 
 ## Batch driver: `doall`
 
