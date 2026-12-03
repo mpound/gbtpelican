@@ -4,3 +4,5 @@
 # has already selected the scans when writing each SDFITS file.
 --mapcenter 312.783625 44.44313889
 --clobber
+--nocont
+--proj TAN
